@@ -14,9 +14,9 @@
   color-scheme: dark;
 
   --ground:#0B0B0C;      /* surface0 */
-  --panel:#0F1012;
+  --panel:#151719;
   --raised:#17181B;
-  --line:#26282B;
+  --line:#3A3E3B;
   --line-soft:#1B1D20;
 
   --lime:#C6F000;
@@ -26,7 +26,7 @@
   --red:#E5352B;
 
   --ink:#F5F5F3;
-  --ink-2:#A9ABAD;       /* 8.3:1 on ground */
+  --ink-2:#B3B9B1;       /* Glass textSecondary */
   --ink-3:#8A8D91;       /* 6.0:1 on ground */
 
   --display:'Saira Condensed', 'Arial Narrow', system-ui, sans-serif;
@@ -82,7 +82,7 @@ p{margin:0}
 /* --- buttons --------------------------------------------------- */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  height:54px;padding:0 26px;border-radius:12px;border:1px solid transparent;
+  height:54px;padding:0 26px;border-radius:14px;border:1px solid transparent;
   font-family:var(--body);font-weight:600;font-size:15.5px;
   cursor:pointer;transition:transform .12s ease, background .16s ease, border-color .16s ease;
 }

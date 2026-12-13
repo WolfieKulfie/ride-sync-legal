@@ -61,7 +61,7 @@
     </div>
     <div class="hero-art">
       <div class="shot bleed">
-        <img src="img/s-live.jpg" width="620" height="1343" alt="Navigating a group ride: the shared route drawn ahead, other riders shown as lettered discs with one labelled Johnny 40 m, the next turn at the top, speed and arrival time.">
+        <img src="img/s-live.jpg" width="620" height="1343" alt="Navigating a group ride up 100 Feet Road: the shared route drawn ahead, five riders strung out along it as lettered discs labelled with how far ahead or behind they are, the next turn at the top, speed and arrival time.">
       </div>
     </div>
   </div>
@@ -101,7 +101,28 @@
     </div>
     <div class="band-art">
       <div class="shot bleed">
-        <img src="img/s-sos.jpg" width="620" height="1343" loading="lazy" alt="An SOS filling the navigation screen: a red warning reading Johnny needs help, with buttons reading On my way and Skip.">
+        <img src="img/s-sos.jpg" width="620" height="1343" loading="lazy" alt="An SOS over the navigation screen: a red card reading Johnny needs help, 120 m ahead of you, with buttons reading On my way and Call Johnny.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="band-in">
+    <div class="band-copy">
+      <h2>Somebody has to ride sweep.</h2>
+      <p>
+        Lead sets the pace. Marshal holds the junctions. Sweep makes sure nobody is left at
+        the last petrol pump. The host hands out the jobs, and the people running the ride
+        can see a rider's blood group and who to call, if it ever comes to that.
+      </p>
+      <div class="facts">
+        <div><span>Roles</span>lead, marshal and sweep, one rider each</div>
+      </div>
+    </div>
+    <div class="band-art">
+      <div class="shot bleed">
+        <img src="img/s-roles.jpg" width="620" height="1343" loading="lazy" alt="Role for Wolfie: a choice of Lead, Marshal, Sweep or No role, each with a line saying what the job is.">
       </div>
     </div>
   </div>
@@ -136,11 +157,12 @@
       </p>
       <div class="facts">
         <div><span>Reminds</span>the group 12 hours, 90 minutes and 30 minutes out</div>
+        <div><span>Or</span>make it public, and riders near you ask to join in one tap. You decide who comes.</div>
       </div>
     </div>
     <div class="band-art">
       <div class="shot bleed">
-        <img src="img/s-host.jpg" width="620" height="1343" loading="lazy" alt="Host a ride: the ride named Nandi Hills ride, a choice between Ride now and Schedule, and the route drawn to the destination at 54.2 km and 1 hour 30 minutes.">
+        <img src="img/s-host.jpg" width="620" height="1343" loading="lazy" alt="Host a ride: the route to Nandi Hills previewed on a map, the ride named Nandi Hills ride, a choice between Ride now and Schedule, the meeting point and where it goes.">
       </div>
     </div>
   </div>
@@ -157,7 +179,7 @@
     </div>
     <div class="band-art">
       <div class="shot bleed">
-        <img src="img/s-saved.jpg" width="620" height="1343" loading="lazy" alt="Ride saved: Nandi sunrise run, 61.4 km, 1 hour 34 minutes moving, 39 average km per hour, 548 metres of climb and one pin.">
+        <img src="img/s-saved.jpg" width="620" height="1343" loading="lazy" alt="Ride completed: the Nandi sunrise run traced on a map, with distance, moving time, average speed and altitude.">
       </div>
     </div>
   </div>
@@ -380,10 +402,7 @@
       }
       window.location.href = 'mailto:revrepublic24@gmail.com'
         + '?subject=' + encodeURIComponent('Ride Sync: tell me when iPhone lands')
-        + '&body=' + encodeURIComponent('Put me on the list.
-
-Reply to: ' + addr + '
-Sent from the Ride Sync site');
+        + '&body=' + encodeURIComponent('Put me on the list.\n\nReply to: ' + addr + '\nSent from the Ride Sync site');
       note.textContent = 'Your email app should be opening. Nothing sends until you press send there.';
       note.className = 'waitlist-note ok';
     });
