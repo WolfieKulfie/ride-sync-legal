@@ -62,7 +62,7 @@
 
   <p class="brand">RIDE SYNC</p>
   <h1>Privacy Policy</h1>
-  <p class="upd">Last updated 23 November 2026 · applies to Ride Sync for Android (com.ridesync.rider)</p>
+  <p class="upd">Last updated 13 December 2026 · applies to Ride Sync for Android (com.ridesync.rider)</p>
 
   <p class="lead">
     Ride Sync is a navigation app for motorcyclists. It needs to know where you are, and during a
@@ -92,8 +92,23 @@
       </tr>
       <tr>
         <td>Name</td>
-        <td data-label="Why">So other riders in a group know whose pin is whose.</td>
-        <td data-label="Where it goes">Your device and the server. Visible to riders in the same group ride. If you joined through another rider's link, your name as it was then also appears in their list of riders they brought in.</td>
+        <td data-label="Why">Your first and last name are needed to host or join a group ride. Other riders see your nickname, or your first name if you have none, so they know whose pin is whose.</td>
+        <td data-label="Where it goes">Your device. When you join or host a ride, your nickname and your first and last name are stored with your place in that ride, where riders in the same ride can see them. If you joined through another rider's link, your name as it was then also appears in their list of riders they brought in.</td>
+      </tr>
+      <tr>
+        <td>Profile photo, motorcycle and Instagram handle</td>
+        <td data-label="Why">So riders can recognise you. The photo comes from your Google account. The Instagram handle is optional.</td>
+        <td data-label="Where it goes">Your device. When you join or host a ride they are stored with your place in it, and shown to riders in that ride. If you host a public ride or ask to join one, see <a href="#public">Public rides</a> for who else sees them.</td>
+      </tr>
+      <tr>
+        <td>Blood group and emergency contact</td>
+        <td data-label="Why">Optional. So the people running a ride can help you, or reach someone, if something happens to you.</td>
+        <td data-label="Where it goes">Your device. When you join or host a ride they are stored with your place in that ride. The app shows them to the host and to riders the host gives a role (lead, marshal, sweep). They are stored where every rider in the same ride could read them, so only add them if you are comfortable with that.</td>
+      </tr>
+      <tr>
+        <td>City</td>
+        <td data-label="Why">Part of your profile.</td>
+        <td data-label="Where it goes"><strong>Your device only.</strong></td>
       </tr>
       <tr>
         <td>Email address</td>
@@ -102,7 +117,7 @@
       </tr>
       <tr>
         <td>Phone number</td>
-        <td data-label="Why">Optional. Lets riders in your group call you during a ride.</td>
+        <td data-label="Why">Optional. Lets riders in your group call you during a ride, and the host reach you in an emergency.</td>
         <td data-label="Where it goes">The server. Visible to riders in the same group ride, if you provide one.</td>
       </tr>
       <tr>
@@ -116,8 +131,8 @@
         <td data-label="Where it goes">The server, so it can be fixed and you get a reply.</td>
       </tr>
       <tr>
-        <td>Photos you attach to a pin</td>
-        <td data-label="Why">To mark a spot on a ride.</td>
+        <td>Photos you attach to a pin or a saved spot</td>
+        <td data-label="Why">To remember a spot.</td>
         <td data-label="Where it goes"><strong>Your device only.</strong> Photos are never uploaded.</td>
       </tr>
     </tbody>
@@ -167,6 +182,13 @@
     deleted.
   </p>
 
+  <h3>Roles</h3>
+  <p>
+    A host can give riders a role in the ride: lead, marshal or sweep. Everyone in the ride sees who
+    holds which role. The host and the role holders can open a rider's details, described above,
+    because they are the people who would act if something went wrong.
+  </p>
+
   <h3>If you raise an SOS</h3>
   <p>
     Your position is sent to the riders in your group so they can reach you. The notification they
@@ -179,6 +201,38 @@
     PIN with gloves on, so it does not ask for one. It means anyone holding your unlocked-screen
     phone could raise an SOS or set a status, both of which reach only the riders in your group
     and both of which can be undone. Leaving or ending a ride still needs the phone unlocked.
+  </p>
+
+  <h2 id="public">Public rides</h2>
+  <p>
+    Rides are private unless the host makes one public. A public ride needs at least four riders,
+    and it is always a scheduled ride.
+  </p>
+  <p>
+    <strong>What a stranger sees about a public ride:</strong> its name, when it leaves, how many
+    places are open, roughly how far away it is (in steps of about 5 km), and the host's nickname,
+    photo, motorcycle and Instagram handle. They never see the meeting point, the route, the invite
+    code or anyone's position. The host shares the meeting point by accepting them.
+  </p>
+  <p>
+    To list rides near you, the app sends your last known position to the server, which uses it for
+    that one search and does not keep it. Distances come back worked out on a coarse grid of about
+    5.5 km, so a ride's meeting point cannot be pinned down by searching from different places.
+  </p>
+  <p>
+    <strong>When you ask to join,</strong> the host sees your nickname, photo, motorcycle, Instagram
+    handle, how long you have been on Ride Sync, how many rides you have done in the last 90 days,
+    and how many times you have ridden with them. Nothing else, and no message. You can withdraw a
+    request at any time. If the host says yes to a full ride, you go on its waitlist and move in when
+    a place opens.
+  </p>
+
+  <h3>Reports and blocks</h3>
+  <p>
+    Any rider can report another rider. Reporting also blocks them. A blocked rider cannot ask to
+    join your rides, and you cannot ask to join theirs. Nobody is told that they were reported or
+    blocked, and nobody can read reports except the people who run Ride Sync, who use them to keep
+    riders safe. Blocking does not remove someone from a ride you are both already on.
   </p>
 
   <h2>Who else sees your data</h2>
@@ -226,7 +280,13 @@
 
   <h2>How long it is kept</h2>
   <p>
-    Your rides and saved places are kept until you delete them or delete your account.
+    Your rides and saved places are kept until you delete them or delete your account. A group ride
+    you save keeps the names and photos of the riders who were in it, so you can see who you rode
+    with after the ride itself is gone. Likewise, riders who saved a ride you were on keep your name
+    and photo in it.
+  </p>
+  <p>
+    Requests to join, reports and blocks are kept until you delete your account.
   </p>
   <p>
     Your live position during a group ride is deleted when the ride ends, along with the
@@ -243,13 +303,15 @@
   <ul>
     <li>Your rides, on the phone and on the server</li>
     <li>Your saved routes, spots, home and work</li>
-    <li>Your profile and your membership of any group ride, including your notification token</li>
+    <li>Your profile and your membership of any group ride, including your notification token, your emergency details and the name stored with it</li>
+    <li>Your requests to join rides, reports you filed or that name you, and your blocks</li>
     <li>Your account itself, so signing in again creates a new one rather than restoring the old</li>
   </ul>
   <p>
     Any group ride you were hosting is ended rather than deleted, so the riders in it are not
     stranded mid-ride. Rides that other people hosted remain theirs; you are simply removed from
-    them.
+    them. A ride another rider saved to their own phone or account still shows your name and photo,
+    because it is their record of their ride.
   </p>
   <p>
     You can also ask me to do this for you by writing to
