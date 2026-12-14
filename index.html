@@ -46,15 +46,14 @@
 </header>
 
 <section class="hero">
-  <canvas id="trace" aria-hidden="true"></canvas>
-  <div id="glow" aria-hidden="true"><canvas id="traceHot"></canvas></div>
+  <div class="topo" aria-hidden="true"><canvas class="t-dim"></canvas><div class="t-glow"><canvas class="t-hot"></canvas></div></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
       <h1>The whole group on<br><em>one live map view.</em></h1>
       <p class="lede">
-        <span class="hl" id="hl">Ride Sync</span> is a free group riding app for motorcyclists.
-        The stops, the detours, the rider at the back: it all still happens. You just
-        stop guessing.
+        <span class="hl" id="hl">Ride Sync</span> is a free group riding app for
+        motorcyclists. The stops, the detours, the slow rider at the back: the
+        thrill stays, the guessing goes.
       </p>
     </div>
     <div class="hero-art">
@@ -81,19 +80,20 @@
   </div>
 </section>
 
-<section class="band proof">
+<section class="band proof topo-band art-left">
+  <div class="topo" aria-hidden="true"><canvas class="t-dim"></canvas><div class="t-glow"><canvas class="t-hot"></canvas></div></div>
   <div class="band-in">
     <div class="band-copy reveal">
-      <h2>When it goes wrong,<br>everybody finds out.</h2>
+      <h2>When things go sideways,<br><em>you are not alone.</em></h2>
       <p>
-        One press turns every screen in the ride red, and keeps it red until somebody
-        answers. It reaches phones with the app shut. No signal where you came off? It
-        waits, and goes the second a bar comes back.
+        When an SOS is triggered it takes over every screen in the ride, on the mount or
+        in a pocket. Every rider is notified, and has to answer it. A group ride asks for
+        accountability as much as it asks for company, and unity does not stop at the fun
+        part.
       </p>
-      <p class="proof-quote">You can see who has turned around, which matters a great deal when you are sitting in gravel.</p>
     </div>
     <div class="band-art">
-      <div class="shot bleed crop">
+      <div class="shot">
         <img src="img/s-sos.jpg" width="620" height="1343" loading="lazy" alt="An SOS over the navigation screen in Ride Sync: a red card reading Johnny needs help, 150 m ahead of you, with buttons reading On my way and Call Johnny.">
       </div>
     </div>
@@ -105,37 +105,34 @@
     <h2 class="reveal">The three things<br>you use every ride.</h2>
     <div class="cards3 reveal">
       <div class="card">
-        <h3>One code,<br>everybody's in</h3>
-        <p>Drop it in the group chat. No forms, no accounts to approve, up to twelve riders.</p>
+        <h3>One invite,<br>join a group ride</h3>
+        <p>Share your invite code or link, and watch that WhatsApp group come alive.</p>
       </div>
       <div class="card">
-        <h3>Tell them<br>without stopping</h3>
-        <p>Fuel, food, photo stop. One tap, and five riders stop wondering where you went.</p>
+        <h3>Communicate,<br>without intercoms</h3>
+        <p>No more speeding up to tell somebody. Just update your status.</p>
       </div>
       <div class="card">
-        <h3>No bars,<br>no problem</h3>
-        <p>Karnataka is 18 MB. Download the area and the map carries on where the signal does not.</p>
+        <h3>No network?<br>No problem.</h3>
+        <p>Download the offline map for a region or an area, and the app carries on.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band topo-band art-right">
+  <div class="topo" aria-hidden="true"><canvas class="t-dim"></canvas><div class="t-glow"><canvas class="t-hot"></canvas></div></div>
   <div class="band-in">
     <div class="band-copy reveal">
-      <h2>Ride with people<br>you have not met.</h2>
+      <h2>Find your tribe<br><em>from public rides.</em></h2>
       <p>
-        Most rides die in the group chat. Forty messages, no date, nobody committed. Put
-        it on the map instead: schedule the ride, make it public, and riders in your city
-        ask to come along in one tap.
+        New to the city? No riding group, no riding buddies? Host a public ride for people
+        to join, or join one listed near you. Odds are you will end up riding with the same
+        lot again, except now you found them through Ride Sync.
       </p>
-      <div class="facts">
-        <div><span>Nearby</span>riders in your city see the ride, never where you are meeting</div>
-        <div><span>Your call</span>every request is yours to approve or ignore</div>
-      </div>
     </div>
     <div class="band-art">
-      <div class="shot bleed crop">
+      <div class="shot">
         <img src="img/s-near.png" width="786" height="1746" loading="lazy" alt="Rides near you in Ride Sync: a public group ride called Nandi sunrise, about 6 km away, leaving today at 9:10 am, hosted by Wolfie on an Interceptor 650, with 7 of 12 places open.">
       </div>
     </div>
@@ -220,27 +217,13 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div class="foot-brand">
-        <img class="footmark" src="img/logo-lockup.png" alt="Ride Sync">
-        <p class="foot-by">Ride Sync is made by Rev Republic, in Bengaluru, and ridden on the same roads it was built for.</p>
-      </div>
-      <div class="foot-col">
-        <h4>Ride Sync</h4>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact us</a>
-        <a data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Get it on Google Play</a>
-      </div>
-      <div class="foot-col">
-        <h4>The app</h4>
-        <a href="index.html#faq">Group ride app, explained</a>
-        <a href="about.html">Why we built the SOS</a>
-        <a href="privacy.html">Privacy policy</a>
-      </div>
+      <img class="footmark" src="img/logo-lockup.png" alt="Ride Sync">
+      <p class="foot-by">Made in Bengaluru. Riding the same roads with<br><a href="https://revrepublic.in" target="_blank" rel="noopener">Rev Republic</a>, our official partners.</p>
     </div>
     <div class="foot-base">
-      <p>Ride Sync is a free group riding app for motorcyclists: live group tracking on one map, turn by turn navigation on a shared route, offline maps, ride recording and a one tap SOS. Android 8.0 and up, up to twelve riders a ride. Built in Bengaluru, for riders anywhere.</p>
       <span>&copy; 2026 Rev Republic</span>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="contact.html">Contact us</a>
     </div>
   </div>
 </footer>
@@ -251,59 +234,60 @@
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* The hero's ground: a contour map of a piece of land that does not
+  /* The ground under the dark folds: a contour map of land that does not
      exist. Two layers of smooth value noise make the height, and marching
-     squares cuts the lines at twenty even heights, so the contours are
-     long, smooth and never cross. The old one drew wobbled circles, which
-     is why it read as a scribbled net. Nothing here moves. */
-  var canvas = document.getElementById('trace');
-  var hotCanvas = document.getElementById('traceHot');
-  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+     squares cuts the lines at thirty even heights, so the contours are long,
+     smooth and never cross. Each fold gets its own: a dim sheet that is
+     always there, and a bright copy masked down to a circle under the
+     cursor, so the lines themselves light up and nothing is redrawn as the
+     pointer moves. A phone never builds the bright copy at all. */
   var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var hot = (fine && hotCanvas && hotCanvas.getContext) ? hotCanvas.getContext('2d') : null;
+  var CELL = 9;      /* screen px between samples: how smooth a line is */
+  var SCALE = 165;   /* screen px per noise cell: how wide the hills are */
+  var LEVELS = 30;
 
-  if (ctx) {
-    var W = 0, H = 0, dpr = 1, GX = 0, GY = 0, field = null;
-    var CELL = 9;      /* screen px between samples: how smooth a line is */
-    var SCALE = 165;   /* screen px per noise cell: how wide the hills are */
-    var LEVELS = 30;
+  function seeded(seed) {
+    var s = seed;
+    return function () { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  }
+  function easeN(t) { return t * t * (3 - 2 * t); }
 
-    function seeded(seed) {
-      var s = seed;
-      return function () { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
-    }
-    function ease(t) { return t * t * (3 - 2 * t); }
+  function sample(grid, w, hgt, gx, gy) {
+    var x0 = Math.floor(gx), y0 = Math.floor(gy);
+    var fx = easeN(gx - x0), fy = easeN(gy - y0);
+    if (x0 < 0) x0 = 0; if (y0 < 0) y0 = 0;
+    if (x0 > w - 1) x0 = w - 1; if (y0 > hgt - 1) y0 = hgt - 1;
+    var x1 = x0 + 1 > w - 1 ? w - 1 : x0 + 1;
+    var y1 = y0 + 1 > hgt - 1 ? hgt - 1 : y0 + 1;
+    var a = grid[y0 * w + x0], b = grid[y0 * w + x1];
+    var c = grid[y1 * w + x0], d = grid[y1 * w + x1];
+    return (a + (b - a) * fx) * (1 - fy) + (c + (d - c) * fx) * fy;
+  }
 
-    function sample(grid, w, hgt, gx, gy) {
-      var x0 = Math.floor(gx), y0 = Math.floor(gy);
-      var fx = ease(gx - x0), fy = ease(gy - y0);
-      if (x0 < 0) x0 = 0; if (y0 < 0) y0 = 0;
-      if (x0 > w - 1) x0 = w - 1; if (y0 > hgt - 1) y0 = hgt - 1;
-      var x1 = x0 + 1 > w - 1 ? w - 1 : x0 + 1;
-      var y1 = y0 + 1 > hgt - 1 ? hgt - 1 : y0 + 1;
-      var a = grid[y0 * w + x0], b = grid[y0 * w + x1];
-      var c = grid[y1 * w + x0], d = grid[y1 * w + x1];
-      return (a + (b - a) * fx) * (1 - fy) + (c + (d - c) * fx) * fy;
-    }
+  function makeTopo(box, seed) {
+    var dimC = box.querySelector('.t-dim');
+    var hotC = box.querySelector('.t-hot');
+    var dim = dimC && dimC.getContext ? dimC.getContext('2d') : null;
+    var hotx = (fine && hotC && hotC.getContext) ? hotC.getContext('2d') : null;
+    if (!dim) return;
+    var W = 0, H = 0, GX = 0, GY = 0, field = null;
 
     function buildField() {
-      var rnd = seeded(20261215);
+      var rnd = seeded(seed);
       GX = Math.ceil(W / CELL) + 1;
       GY = Math.ceil(H / CELL) + 1;
       var nx = Math.ceil(W / SCALE) + 3, ny = Math.ceil(H / SCALE) + 3;
       var mx = nx * 2, my = ny * 2;
-      var big = new Float32Array(nx * ny), fine = new Float32Array(mx * my);
-      var i;
+      var big = new Float32Array(nx * ny), fn = new Float32Array(mx * my), i;
       for (i = 0; i < big.length; i++) big[i] = rnd();
-      for (i = 0; i < fine.length; i++) fine[i] = rnd();
-
+      for (i = 0; i < fn.length; i++) fn[i] = rnd();
       field = new Float32Array(GX * GY);
       for (var j = 0; j < GY; j++) {
         var gy = (j * CELL) / SCALE;
         for (var k = 0; k < GX; k++) {
           var gx = (k * CELL) / SCALE;
           field[j * GX + k] = sample(big, nx, ny, gx, gy) * 0.74
-                            + sample(fine, mx, my, gx * 2, gy * 2) * 0.26;
+                            + sample(fn, mx, my, gx * 2, gy * 2) * 0.26;
         }
       }
     }
@@ -341,40 +325,32 @@
       g.stroke();
     }
 
-    /* The same land, twice: a dim sheet that is always there, and a bright
-       one above it that is masked down to a circle under the cursor. So the
-       contour lines themselves light up rather than a blur being laid over
-       them, and nothing has to be redrawn as the pointer moves. */
-    function paint(g, dim, bright, lift) {
+    function paint(g, soft, heavyCol, lift) {
       g.clearRect(0, 0, W, H);
       g.lineCap = 'round'; g.lineJoin = 'round';
       for (var k = 1; k < LEVELS; k++) {
         /* every fifth contour is an index line, as on a survey sheet */
         var heavy = k % 5 === 0;
         g.lineWidth = (heavy ? 1.4 : 1) + lift;
-        g.strokeStyle = heavy ? bright : dim;
+        g.strokeStyle = heavy ? heavyCol : soft;
         contour(g, k / LEVELS);
       }
     }
 
-    function draw() {
-      paint(ctx, 'rgba(198,240,0,0.07)', 'rgba(198,240,0,0.125)', 0);
-      if (hot) paint(hot, 'rgba(198,240,0,0.17)', 'rgba(198,240,0,0.29)', 0.15);
-    }
-
     function resize() {
-      var rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var rect = box.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = Math.max(1, Math.round(rect.width));
       H = Math.max(1, Math.round(rect.height));
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (hot) {
-        hotCanvas.width = W * dpr; hotCanvas.height = H * dpr;
-        hot.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dimC.width = W * dpr; dimC.height = H * dpr;
+      dim.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (hotx) {
+        hotC.width = W * dpr; hotC.height = H * dpr;
+        hotx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       buildField();
-      draw();
+      paint(dim, 'rgba(198,240,0,0.07)', 'rgba(198,240,0,0.125)', 0);
+      if (hotx) paint(hotx, 'rgba(198,240,0,0.17)', 'rgba(198,240,0,0.29)', 0.15);
     }
 
     resize();
@@ -383,19 +359,20 @@
       clearTimeout(rt);
       rt = setTimeout(resize, 160);
     });
+
+    if (!reduced) {
+      var glow = box.querySelector('.t-glow');
+      box.parentNode.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var b = box.getBoundingClientRect();
+        glow.style.setProperty('--gx', (e.clientX - b.left) + 'px');
+        glow.style.setProperty('--gy', (e.clientY - b.top) + 'px');
+      });
+    }
   }
 
-  /* The glow sits under the cursor and lights whatever is beneath it. */
-  var hero = document.querySelector('.hero');
-  var glow = document.getElementById('glow');
-  if (hero && glow && !reduced) {
-    hero.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch') return;
-      var b = hero.getBoundingClientRect();
-      glow.style.setProperty('--gx', (e.clientX - b.left) + 'px');
-      glow.style.setProperty('--gy', (e.clientY - b.top) + 'px');
-    });
-  }
+  var topos = document.querySelectorAll('.topo');
+  for (var tI = 0; tI < topos.length; tI++) makeTopo(topos[tI], 20261215 + tI * 7919);
 
   /* The bar is only its contents at the top of the page, and condenses into
      the Glass panel once the page has moved. */
@@ -439,7 +416,16 @@
   if (hl2 && band && window.IntersectionObserver) {
     new IntersectionObserver(function (es) {
       hl2.className = es[0].isIntersecting ? 'hl hl-lime on' : 'hl hl-lime';
-    }, { threshold: 0.45 }).observe(band);
+    }, { rootMargin: '-40% 0px -40% 0px', threshold: 0 }).observe(band);
+  }
+
+  /* One question open at a time. */
+  var qs = document.querySelectorAll('.faq details');
+  for (var q = 0; q < qs.length; q++) {
+    qs[q].addEventListener('toggle', function () {
+      if (!this.open) return;
+      for (var o = 0; o < qs.length; o++) if (qs[o] !== this) qs[o].open = false;
+    });
   }
 
   /* The iPhone list keeps nothing here: it hands the message to the

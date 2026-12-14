@@ -158,7 +158,6 @@ section[id]{scroll-margin-top:var(--bar-space)}
 
 /* --- hero ------------------------------------------------------ */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft)}
-#trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero-in{
   position:relative;z-index:2;
   display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
@@ -194,8 +193,16 @@ section[id]{scroll-margin-top:var(--bar-space)}
 .band-copy p{margin-top:20px;color:var(--ink-2);max-width:48ch;font-size:17px;line-height:1.7}
 .band-art{align-self:end;display:flex;justify-content:center;padding-top:clamp(44px,6vw,88px)}
 .band-art .shot{max-width:min(320px,82%);margin-bottom:-2px}
+.topo-band .band-art{align-self:center;padding-top:0}
+.topo-band .band-art .shot{
+  max-width:none;width:auto;margin-bottom:0;
+  height:min(calc(100svh - var(--bar-space) - 64px), 780px);
+}
+.topo-band .band-art .shot img{height:100%;width:auto}
+/* which side the handset sits on is stated, not inferred from the order */
+.art-left .band-art{order:-1}
+.art-right .band-art{order:0}
 /* Odd bands put the shot on the left so the eye crosses the page. */
-.band:nth-of-type(odd) .band-art{order:-1}
 
 /* The screenshots are real renders of the app, so they get a real
    handset rather than a plain rounded rectangle: Android corners, a
@@ -302,10 +309,6 @@ textarea{resize:vertical;min-height:132px}
 /* --- footer ----------------------------------------------------- */
 footer{padding-block:48px 60px;border-bottom:0}
 .foot{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center}
-.foot .spacer{flex:1}
-.foot a{font-size:14px;color:var(--ink-2)}
-.foot a:hover{color:var(--ink)}
-.foot-meta{font-family:var(--mono);font-size:11.5px;letter-spacing:.015em;color:var(--ink-3)}
 
 /* --- responsive -------------------------------------------------- */
 @media (max-width: 960px){
@@ -314,7 +317,6 @@ footer{padding-block:48px 60px;border-bottom:0}
   .hero-art .shot{max-width:min(300px,78%);width:100%;height:auto}
   .hero-art .shot img{width:100%;height:auto}
   .band-in{grid-template-columns:1fr;gap:0}
-  .band:nth-of-type(odd) .band-art{order:0}
   .band-copy{padding-block:clamp(56px,8vw,88px) clamp(28px,4vw,40px)}
   .band-art{padding-top:0}
   .band-art .shot{max-width:min(300px,78%)}
@@ -467,29 +469,34 @@ footer{padding-block:48px 60px;border-bottom:0}
 
 /* The glow follows the cursor across the fold and lights whatever is under
    it. Position comes from script; with no pointer it never shows. */
-#glow{
-  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
-  transition:opacity .5s ease;
+/* The contour ground, on any fold that wants it. The bright copy is
+   masked down to a circle that follows the cursor, so the lines light up
+   rather than a blur being laid over them. */
+.topo{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.topo canvas{position:absolute;inset:0;width:100%;height:100%}
+.t-glow{
+  position:absolute;inset:0;opacity:0;transition:opacity .5s ease;
   -webkit-mask-image:radial-gradient(circle 380px at var(--gx,50%) var(--gy,50%),
                      #000 0%, rgba(0,0,0,.55) 38%, transparent 72%);
   mask-image:radial-gradient(circle 380px at var(--gx,50%) var(--gy,50%),
              #000 0%, rgba(0,0,0,.55) 38%, transparent 72%);
 }
-#glow canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero:hover #glow{opacity:1}
+.hero:hover .t-glow, .topo-band:hover .t-glow{opacity:1}
+.topo-band{position:relative;background:#000}
+.topo-band .band-in{position:relative;z-index:2}
 
 /* The product's name lights up under the cursor, left to right. The fill
    is a child rather than a background so it can wipe. */
-.hl{position:relative;isolation:isolate;color:var(--ink-2);transition:color .2s ease .12s}
-.hl::before{
-  content:"";position:absolute;z-index:-1;
-  left:-.14em;right:-.14em;top:-.08em;bottom:-.06em;border-radius:3px;
-  background:var(--lime);transform:scaleX(0);transform-origin:left center;
-  transition:transform .45s cubic-bezier(.4,0,.2,1);
+.hl{
+  color:var(--ink-2);
+  background-image:linear-gradient(var(--lime),var(--lime));
+  background-repeat:no-repeat;background-position:0 50%;background-size:0% 100%;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  padding:.08em .16em;margin:0 -.16em;border-radius:3px;
+  transition:background-size .45s cubic-bezier(.4,0,.2,1), color .2s ease .12s;
 }
-.hl-lime{display:inline-block;color:var(--lime)}
-.hl:hover, .hl.on{color:var(--on-lime)}
-.hl:hover::before, .hl.on::before{transform:scaleX(1)}
+.hl-lime{color:var(--lime)}
+.hl:hover, .hl.on{color:var(--on-lime);background-size:100% 100%}
 
 /* --- the handsets, all cut by the fold edge -----------------------------
    A whole phone floating in a band looked like a product shot. Cropped, it
@@ -503,12 +510,12 @@ footer{padding-block:48px 60px;border-bottom:0}
 /* --- the statement ------------------------------------------------------ */
 .statement{background:var(--panel)}
 .statement-in{
-  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
-  gap:clamp(28px,5vw,72px);align-items:end;
+  display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  gap:clamp(28px,5vw,72px);align-items:start;
 }
 .statement h2{font-size:clamp(34px,5.2vw,74px);max-width:none;text-wrap:normal}
-.statement-in > div{max-width:46ch}
-.statement .lede.big{font-size:clamp(18px,1.9vw,22px);line-height:1.55;color:var(--ink-2);max-width:none}
+.statement-in > div{max-width:60ch}
+.statement .lede.big{font-size:clamp(17px,1.65vw,20px);line-height:1.6;color:var(--ink-2);max-width:none}
 .statement-tag{
   margin-top:26px;padding-top:20px;border-top:1px solid var(--line);
   font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--lime);max-width:none;
@@ -526,13 +533,7 @@ footer{padding-block:48px 60px;border-bottom:0}
   display:flex;flex-direction:column;justify-content:flex-end;
   transition:transform .26s ease, box-shadow .26s ease;
 }
-.card::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(260px 200px at 80% 0%, rgba(255,255,255,.5), transparent 70%);
-  opacity:0;transition:opacity .26s ease;
-}
 .card:hover{transform:translateY(-8px);box-shadow:0 26px 54px -24px rgba(0,0,0,.8)}
-.card:hover::before{opacity:1}
 .card h3,.card p{position:relative}
 .card h3{color:var(--on-lime);font-size:clamp(23px,2.5vw,30px);line-height:1.05}
 .card p{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(26,34,0,.76)}
@@ -582,25 +583,19 @@ footer{padding-block:48px 60px;border-bottom:0}
 /* --- the footer --------------------------------------------------------- */
 footer{background:var(--panel);border-top:1px solid var(--line-soft)}
 .foot{
-  display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));
-  gap:clamp(28px,4vw,60px);padding-block:clamp(48px,6vw,78px) 34px;align-items:start;
+  display:flex;flex-wrap:wrap;align-items:center;gap:20px clamp(28px,4vw,56px);
+  padding-block:clamp(44px,5vw,66px) 30px;
 }
-.foot-brand .footmark{height:54px;width:auto}
-.foot-by{margin-top:16px;font-size:14.5px;color:var(--ink-2);line-height:1.6;max-width:34ch}
+.footmark{height:54px;width:auto;flex:none}
+.foot-by{font-size:15px;line-height:1.7;color:var(--ink-2);margin:0}
 .foot-by a{color:var(--lime);border-bottom:1px solid rgba(198,240,0,.35)}
-.foot-col h4{
-  font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3);margin:0 0 16px;
-}
-.foot-col a{display:block;font-size:15px;color:var(--ink-2);padding-block:6px}
-.foot-col a:hover{color:var(--lime)}
 .foot-base{
   display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;
-  padding-block:22px 44px;border-top:1px solid var(--line-soft);
+  padding-block:20px 40px;border-top:1px solid var(--line-soft);
   font-size:13px;color:var(--ink-3);
 }
-.foot-base p{max-width:72ch;line-height:1.7}
-@media (max-width: 760px){ .foot{grid-template-columns:1fr 1fr} .foot-brand{grid-column:1 / -1} }
+.foot-base a{color:var(--ink-3)}
+.foot-base a:hover{color:var(--lime)}
 
 /* --- the contact form --------------------------------------------------- */
 select{
@@ -632,7 +627,7 @@ select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 }
 @media (prefers-reduced-motion: reduce){
     .js .reveal{opacity:1;transform:none;transition:none}
-  .hl::before{transition:none}
+  .hl{transition:none}
   #glow{display:none}
 }
 /* A pulled line inside an about block beats the block's own paragraph rhythm. */
