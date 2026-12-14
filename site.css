@@ -173,8 +173,14 @@ section[id]{scroll-margin-top:var(--bar-space)}
   color:var(--ink-3);margin-top:18px;
 }
 /* The hero shot runs off the bottom of its band rather than sitting in it. */
-.hero-art{position:relative;display:flex;justify-content:center;align-self:end}
-.hero-art .shot{max-width:min(340px,86%);margin-bottom:-2px}
+/* The hero shows the whole phone, sized by the height left in the fold
+   rather than by the width of its column, so it sits beside the copy. */
+.hero-art{position:relative;display:flex;justify-content:center;align-self:center}
+.hero-art .shot{
+  max-width:none;width:auto;
+  height:min(calc(100svh - var(--bar-space) - 64px), 780px);
+}
+.hero-art .shot img{height:100%;width:auto}
 
 /* --- bands: one claim each, screenshot to the outer edge -------- */
 .band{border-bottom:1px solid var(--line-soft);overflow:hidden}
@@ -305,7 +311,8 @@ footer{padding-block:48px 60px;border-bottom:0}
 @media (max-width: 960px){
   .hero-in{grid-template-columns:1fr;gap:0;padding-bottom:0}
   .hero-copy{padding-bottom:clamp(36px,6vw,56px)}
-  .hero-art .shot{max-width:min(300px,78%)}
+  .hero-art .shot{max-width:min(300px,78%);width:100%;height:auto}
+  .hero-art .shot img{width:100%;height:auto}
   .band-in{grid-template-columns:1fr;gap:0}
   .band:nth-of-type(odd) .band-art{order:0}
   .band-copy{padding-block:clamp(56px,8vw,88px) clamp(28px,4vw,40px)}
@@ -463,22 +470,25 @@ footer{padding-block:48px 60px;border-bottom:0}
 #glow{
   position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
   transition:opacity .5s ease;
-  background:radial-gradient(420px 420px at var(--gx,50%) var(--gy,50%),
-             rgba(198,240,0,.13), rgba(198,240,0,.04) 42%, transparent 70%);
+  -webkit-mask-image:radial-gradient(circle 760px at var(--gx,50%) var(--gy,50%),
+                     #000 0%, rgba(0,0,0,.55) 38%, transparent 72%);
+  mask-image:radial-gradient(circle 760px at var(--gx,50%) var(--gy,50%),
+             #000 0%, rgba(0,0,0,.55) 38%, transparent 72%);
 }
+#glow canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero:hover #glow{opacity:1}
 
 /* The product's name lights up under the cursor, left to right. The fill
    is a child rather than a background so it can wipe. */
-.hl{position:relative;color:var(--ink);font-weight:600;transition:color .2s ease .12s}
+.hl{position:relative;color:var(--ink);transition:color .2s ease .12s}
 .hl::before{
   content:"";position:absolute;z-index:-1;
   left:-.14em;right:-.14em;top:-.08em;bottom:-.06em;border-radius:3px;
   background:var(--lime);transform:scaleX(0);transform-origin:left center;
   transition:transform .45s cubic-bezier(.4,0,.2,1);
 }
-.hl:hover{color:var(--on-lime)}
-.hl:hover::before{transform:scaleX(1)}
+.hl:hover, .hl.on{color:var(--on-lime)}
+.hl:hover::before, .hl.on::before{transform:scaleX(1)}
 
 /* --- the handsets, all cut by the fold edge -----------------------------
    A whole phone floating in a band looked like a product shot. Cropped, it
@@ -611,7 +621,7 @@ select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
   .band .band-in{min-height:0}
   .hero h1{white-space:normal}
   .shot.crop{max-height:none}
-  .hero-art .shot.crop,.band-art .shot.crop{aspect-ratio:620 / 880}
+  .band-art .shot.crop{aspect-ratio:620 / 880}
   }
 @media (max-width: 760px){ .topbar .nav{display:none} }
 @media (max-width: 600px){

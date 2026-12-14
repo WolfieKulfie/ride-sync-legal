@@ -47,18 +47,18 @@
 
 <section class="hero">
   <canvas id="trace" aria-hidden="true"></canvas>
-  <div id="glow" aria-hidden="true"></div>
+  <div id="glow" aria-hidden="true"><canvas id="traceHot"></canvas></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
       <h1>The whole group on<br><em>one live map view.</em></h1>
       <p class="lede">
-        <span class="hl">Ride Sync</span> is a free group riding app for motorcyclists.
+        <span class="hl" id="hl">Ride Sync</span> is a free group riding app for motorcyclists.
         The stops, the detours, the rider at the back: it all still happens. You just
         stop guessing.
       </p>
     </div>
     <div class="hero-art">
-      <div class="shot bleed crop">
+      <div class="shot">
         <img src="img/s-live.jpg" width="620" height="1343" alt="Group ride navigation in Ride Sync: the shared route drawn ahead, five riders strung along it as lettered discs labelled with how far ahead or behind they are, the next turn at the top, speed and arrival time.">
       </div>
     </div>
@@ -257,7 +257,10 @@
      long, smooth and never cross. The old one drew wobbled circles, which
      is why it read as a scribbled net. Nothing here moves. */
   var canvas = document.getElementById('trace');
+  var hotCanvas = document.getElementById('traceHot');
   var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var hot = (fine && hotCanvas && hotCanvas.getContext) ? hotCanvas.getContext('2d') : null;
 
   if (ctx) {
     var W = 0, H = 0, dpr = 1, GX = 0, GY = 0, field = null;
@@ -305,9 +308,9 @@
       }
     }
 
-    function contour(level) {
+    function contour(g, level) {
       var tx, ty, rx, ry, bx, by, lx, ly;
-      ctx.beginPath();
+      g.beginPath();
       for (var j = 0; j < GY - 1; j++) {
         var row = j * GX, next = (j + 1) * GX, y = j * CELL;
         for (var i = 0; i < GX - 1; i++) {
@@ -322,32 +325,41 @@
           bx = x + CELL * (level - d) / (c - d); by = y + CELL;
           lx = x; ly = y + CELL * (level - a) / (d - a);
           switch (code) {
-            case 1: case 14: ctx.moveTo(lx, ly); ctx.lineTo(bx, by); break;
-            case 2: case 13: ctx.moveTo(bx, by); ctx.lineTo(rx, ry); break;
-            case 3: case 12: ctx.moveTo(lx, ly); ctx.lineTo(rx, ry); break;
-            case 4: case 11: ctx.moveTo(tx, ty); ctx.lineTo(rx, ry); break;
-            case 6: case 9:  ctx.moveTo(tx, ty); ctx.lineTo(bx, by); break;
-            case 7: case 8:  ctx.moveTo(lx, ly); ctx.lineTo(tx, ty); break;
-            case 5:  ctx.moveTo(lx, ly); ctx.lineTo(tx, ty);
-                     ctx.moveTo(bx, by); ctx.lineTo(rx, ry); break;
-            case 10: ctx.moveTo(lx, ly); ctx.lineTo(bx, by);
-                     ctx.moveTo(tx, ty); ctx.lineTo(rx, ry); break;
+            case 1: case 14: g.moveTo(lx, ly); g.lineTo(bx, by); break;
+            case 2: case 13: g.moveTo(bx, by); g.lineTo(rx, ry); break;
+            case 3: case 12: g.moveTo(lx, ly); g.lineTo(rx, ry); break;
+            case 4: case 11: g.moveTo(tx, ty); g.lineTo(rx, ry); break;
+            case 6: case 9:  g.moveTo(tx, ty); g.lineTo(bx, by); break;
+            case 7: case 8:  g.moveTo(lx, ly); g.lineTo(tx, ty); break;
+            case 5:  g.moveTo(lx, ly); g.lineTo(tx, ty);
+                     g.moveTo(bx, by); g.lineTo(rx, ry); break;
+            case 10: g.moveTo(lx, ly); g.lineTo(bx, by);
+                     g.moveTo(tx, ty); g.lineTo(rx, ry); break;
           }
         }
       }
-      ctx.stroke();
+      g.stroke();
     }
 
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    /* The same land, twice: a dim sheet that is always there, and a bright
+       one above it that is masked down to a circle under the cursor. So the
+       contour lines themselves light up rather than a blur being laid over
+       them, and nothing has to be redrawn as the pointer moves. */
+    function paint(g, dim, bright, lift) {
+      g.clearRect(0, 0, W, H);
+      g.lineCap = 'round'; g.lineJoin = 'round';
       for (var k = 1; k < LEVELS; k++) {
         /* every fifth contour is an index line, as on a survey sheet */
         var heavy = k % 5 === 0;
-        ctx.lineWidth = heavy ? 1.4 : 1;
-        ctx.strokeStyle = heavy ? 'rgba(198,240,0,0.125)' : 'rgba(198,240,0,0.07)';
-        contour(k / LEVELS);
+        g.lineWidth = (heavy ? 1.4 : 1) + lift;
+        g.strokeStyle = heavy ? bright : dim;
+        contour(g, k / LEVELS);
       }
+    }
+
+    function draw() {
+      paint(ctx, 'rgba(198,240,0,0.07)', 'rgba(198,240,0,0.125)', 0);
+      if (hot) paint(hot, 'rgba(198,240,0,0.34)', 'rgba(198,240,0,0.58)', 0.2);
     }
 
     function resize() {
@@ -357,6 +369,10 @@
       H = Math.max(1, Math.round(rect.height));
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (hot) {
+        hotCanvas.width = W * dpr; hotCanvas.height = H * dpr;
+        hot.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
       buildField();
       draw();
     }
@@ -384,10 +400,15 @@
   /* The bar is only its contents at the top of the page, and condenses into
      the Glass panel once the page has moved. */
   var bar = document.querySelector('.topbar');
+  var hl = document.getElementById('hl');
   if (bar) {
     var stuck = false;
     var onScroll = function () {
-      var want = (window.pageYOffset || document.documentElement.scrollTop) > 24;
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      /* the name lights itself the first time the page moves, so nobody has
+         to find it with a cursor to see it */
+      if (hl && y > 8) { hl.className = 'hl on'; hl = null; }
+      var want = y > 24;
       if (want !== stuck) { stuck = want; bar.className = want ? 'topbar stuck' : 'topbar'; }
     };
     onScroll();
