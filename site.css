@@ -436,7 +436,6 @@ footer{padding-block:48px 60px;border-bottom:0}
   transform:translateX(-120%);transition:transform .55s ease;
 }
 .btn-lime:hover::before{transform:translateX(120%)}
-.btn-lime:hover{box-shadow:0 0 0 4px rgba(198,240,0,.16)}
 
 /* --- every fold is one screen ------------------------------------------
    The review's one structural note: fold two was shorter than fold one and
@@ -509,7 +508,7 @@ footer{padding-block:48px 60px;border-bottom:0}
   background:radial-gradient(260px 200px at 80% 0%, rgba(255,255,255,.5), transparent 70%);
   opacity:0;transition:opacity .26s ease;
 }
-.card:hover{transform:translateY(-8px);box-shadow:0 26px 54px -24px rgba(198,240,0,.55)}
+.card:hover{transform:translateY(-8px);box-shadow:0 26px 54px -24px rgba(0,0,0,.8)}
 .card:hover::before{opacity:1}
 .card h3,.card p{position:relative}
 .card h3{color:var(--on-lime);font-size:clamp(23px,2.5vw,30px);line-height:1.05}
