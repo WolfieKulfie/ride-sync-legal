@@ -35,6 +35,10 @@
 
   --gutter: clamp(20px, 5vw, 72px);
   --max: 1320px;
+
+  --bar-inset: 14px;
+  --bar-h: 76px;
+  --bar-space: calc(var(--bar-h) + var(--bar-inset) + 26px);
 }
 
 *{box-sizing:border-box}
@@ -93,13 +97,36 @@ p{margin:0}
 .btn-ghost:hover{border-color:#43474C;background:#101113}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
-/* --- top bar --------------------------------------------------- */
+/* --- top bar -----------------------------------------------------
+   A floating bar, not a shelf: inset from all three edges and riding
+   over the hero, so the page starts at the top of the page rather than
+   under a strip of furniture. The fill is the app's own Glass: a dark
+   translucent panel with a blur behind it and a hairline edge. Fixed
+   rather than sticky, because sticky would reserve the space it is
+   meant to float over; every page below pays for that with --bar-space.
+   ----------------------------------------------------------------- */
 .topbar{
-  position:sticky;top:env(safe-area-inset-top, 0px);z-index:40;
-  background:rgba(11,11,12,.86);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line-soft);
+  position:fixed;z-index:50;
+  top:calc(var(--bar-inset) + env(safe-area-inset-top, 0px));
+  left:var(--bar-inset);right:var(--bar-inset);
+  pointer-events:none;
 }
-.topbar-in{display:flex;align-items:center;gap:14px;height:62px}
+.topbar-in{
+  pointer-events:auto;
+  display:flex;align-items:center;gap:14px;height:var(--bar-h);
+  max-width:var(--max);margin-inline:auto;
+  border-radius:22px;
+  background:rgba(17,18,21,.72);
+  border:1px solid rgba(245,245,243,.10);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 10px 34px rgba(0,0,0,.42);
+  padding-inline:clamp(16px,2.2vw,26px);
+}
+/* Pages that do not open on the hero still have to clear the bar. */
+.topbar + section{padding-top:var(--bar-space)}
+/* An anchor must not land behind the bar it floats over. */
+section[id]{scroll-margin-top:var(--bar-space)}
 .mark{height:30px;width:auto;flex:none}
 .footmark{height:54px;width:auto;flex:none}
 .brand{display:flex;align-items:center;gap:13px}
@@ -109,7 +136,7 @@ p{margin:0}
 .nav a:hover{color:var(--ink)}
 .nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--lime)}
 .topbar .spacer{flex:1}
-.topbar .btn{height:40px;padding:0 18px;font-size:14px;white-space:nowrap}
+.topbar .btn{height:46px;padding:0 10px 0 20px;font-size:14.5px;white-space:nowrap}
 
 /* --- hero ------------------------------------------------------ */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft)}
@@ -375,4 +402,154 @@ footer{padding-block:48px 60px;border-bottom:0}
 .waitlist-note.err{color:var(--red)}
 @media (max-width: 420px){
   .waitlist-row .btn{width:100%}
+}
+
+
+/* =======================================================================
+   The 14 Dec revamp. Architecture borrowed from justmad.co and adapted
+   to a dark-only site: a floating bar, mono eyebrows over every section,
+   one CTA that is never more than a screen away, and surface steps where
+   that site wipes between cream and orange. What was not borrowed is the
+   middle of it: client logos and testimonials. Twelve riders have ever
+   ridden with anyone through this app, so that part would be invented.
+   ======================================================================= */
+
+/* --- the CTA's arrow disc ---------------------------------------------
+   Their CTA carries an arrow in a circle. Ours is a span rather than an
+   icon file, so it inherits colour and needs no second request. */
+.btn .arr{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;flex:none;
+  background:rgba(26,34,0,.16);font-size:13px;line-height:1;
+  transition:transform .18s ease;
+}
+.btn-lime:hover .arr{transform:translateX(2px)}
+.btn-ghost .arr{background:rgba(245,245,243,.08)}
+
+/* --- eyebrows ----------------------------------------------------------
+   The one device that makes their page read as composed rather than
+   stacked: a small mono line naming the section before the claim lands. */
+.eyebrow{
+  font-family:var(--mono);font-weight:600;
+  font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 18px;
+  display:flex;align-items:center;gap:11px;
+}
+.eyebrow::before{
+  content:"";width:22px;height:1px;background:var(--lime);flex:none;opacity:.7;
+}
+.eyebrow.lime{color:var(--lime)}
+.row-brow{margin-top:clamp(56px,7vw,92px);margin-bottom:18px}
+.row-sec .row3{margin-block:0 clamp(56px,7vw,92px)}
+
+/* --- the first fold ----------------------------------------------------
+   One screen, whatever the screen is. The headline holds its three lines
+   and the handset is sized by height, not width, because a phone sized by
+   width is the thing that pushed the fold past the viewport before. */
+.hero{min-height:100svh;display:flex;align-items:center}
+.hero-in{width:100%;padding-block:var(--bar-space) 0}
+/* The three lines are the design, so they never re-wrap; on a short screen
+   the type gives way before the fold does. */
+.hero h1{white-space:nowrap;font-size:min(clamp(42px,7.2vw,86px), 9.4vh)}
+.hero-copy{padding-bottom:clamp(34px,4.4vh,72px)}
+.hero .lede{margin-top:18px}
+.hero .cta-row{margin-top:24px}
+.hero .fineprint{margin-top:14px}
+.hero-art .shot{
+  max-width:none;width:auto;
+  height:min(640px, calc(100svh - var(--bar-space) - 150px));
+}
+.hero-art .shot img{height:100%;width:auto}
+.scroll-cue{
+  position:absolute;left:var(--gutter);bottom:26px;z-index:3;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-3);display:flex;align-items:center;gap:9px;
+}
+.scroll-cue i{
+  font-style:normal;display:inline-block;animation:nudge 2.4s ease-in-out infinite;
+}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* --- surface steps -----------------------------------------------------
+   Their sections wipe between cream and orange. On a dark-only site the
+   honest equivalent is a step in surface with a soft seam, not a flashing
+   inversion: the eye still registers a new section without the page
+   pretending to be two different products. */
+.band, .row-sec, .feedback, .qs, #get{position:relative}
+.band::before, .row-sec::before, .feedback::before, .qs::before, #get::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:120px;
+  background:linear-gradient(to bottom, rgba(198,240,0,.035), transparent);
+  pointer-events:none;
+}
+
+/* --- scroll reveal -----------------------------------------------------
+   Eight pixels and some opacity, once, on the way in. Anything larger
+   fights the reading. Nothing moves under prefers-reduced-motion, and
+   nothing is hidden before the script runs, so the page is whole with
+   JavaScript off. */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .62s ease, transform .62s ease}
+.js .reveal.seen{opacity:1;transform:none}
+
+/* --- the repeated ask --------------------------------------------------
+   Just Mad puts the same CTA six times down the page. Ours appears in the
+   bar, in the hero, twice mid-page and in the close, so the ask is never
+   more than a screen away from wherever a visitor stops. */
+.ask{
+  border-bottom:1px solid var(--line-soft);
+  background:
+    radial-gradient(1200px 300px at 50% 0%, rgba(198,240,0,.07), transparent 70%),
+    var(--ground);
+}
+.ask-in{
+  padding-block:clamp(54px,7vw,86px);
+  display:flex;flex-wrap:wrap;align-items:center;gap:22px 40px;
+}
+.ask h2{font-size:clamp(28px,4vw,46px);max-width:18ch}
+.ask .spacer{flex:1}
+.ask p{margin-top:12px;color:var(--ink-2);font-size:16px;max-width:42ch}
+
+/* --- the questions -----------------------------------------------------
+   Their FAQ is an accordion. <details> is one, already, in every browser
+   and with the keyboard and screen-reader behaviour written for us. */
+.faq{margin-top:44px;border-top:1px solid var(--line);max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative;
+  font-family:var(--display);font-weight:700;letter-spacing:-.008em;
+  font-size:clamp(19px,2.3vw,25px);line-height:1.15;color:var(--ink);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  font-family:var(--body);font-weight:400;font-size:24px;line-height:1;color:var(--lime);
+  transition:transform .18s ease;
+}
+.faq details[open] summary::after{content:"\2013"}
+.faq summary:hover{color:var(--lime)}
+.faq .ans{padding:0 44px 24px 0;color:var(--ink-2);font-size:16.5px;line-height:1.7;max-width:62ch}
+.faq .ans a{color:var(--lime);border-bottom:1px solid rgba(198,240,0,.35)}
+
+/* --- the revamp, small screens ----------------------------------------- */
+@media (max-width: 960px){
+  .hero{min-height:0;display:block}
+  .hero h1{white-space:normal}
+  .hero-art .shot{height:auto;width:100%;max-width:min(300px,78%)}
+  .hero-art .shot img{height:auto;width:100%}
+  .scroll-cue{display:none}
+  .ask-in{display:block}
+  .ask .cta-row{margin-top:24px}
+}
+/* Below this the bar cannot hold the mark, both links and the button, and
+   it is the links that go: both are reachable from the page and the foot. */
+@media (max-width: 760px){
+  .topbar .nav{display:none}
+}
+@media (max-width: 600px){
+  :root{--bar-h:64px;--bar-inset:10px}
+  .topbar .btn{padding:0 8px 0 15px;font-size:13.5px;height:42px}
+  .btn .arr{width:22px;height:22px;font-size:12px}
+}
+@media (prefers-reduced-motion: reduce){
+  .scroll-cue i{animation:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
 }

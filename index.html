@@ -28,17 +28,16 @@
 <body>
 
 <header class="topbar">
-  <div class="wrap topbar-in">
+  <div class="topbar-in">
     <a class="brand" href="index.html" aria-label="Ride Sync, home">
       <img class="mark" src="img/logo-rs.png" alt="">
-      <span class="name">Ride Sync</span>
     </a>
     <nav class="nav">
       <a href="index.html" aria-current="page">The app</a>
       <a href="why.html">Why the SOS exists</a>
     </nav>
     <span class="spacer"></span>
-    <a class="btn btn-lime" data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Get it</a>
+    <a class="btn btn-lime" data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Download now<span class="arr" aria-hidden="true">&#8594;</span></a>
   </div>
 </header>
 
@@ -46,6 +45,7 @@
   <canvas id="trace" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
     <div class="hero-copy">
+      <p class="eyebrow">Android &middot; free &middot; on Google Play</p>
       <h1>Ride together.<br>Record everything.<br><em>Post nothing.</em></h1>
       <p class="lede">
         The big blue one is better at navigation. Obviously. It has more engineers than
@@ -54,7 +54,7 @@
         nobody else could be bothered with.
       </p>
       <div class="cta-row">
-        <a class="btn btn-lime" data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Download on Google Play</a>
+        <a class="btn btn-lime" data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Download now<span class="arr" aria-hidden="true">&#8594;</span></a>
         <a class="btn btn-ghost" href="why.html">Why the SOS exists</a>
       </div>
       <p class="fineprint">Android &middot; free &middot; no ads &middot; no feed &middot; no streaks</p>
@@ -65,11 +65,13 @@
       </div>
     </div>
   </div>
+  <p class="scroll-cue"><span>Keep going</span><i aria-hidden="true">&#8595;</i></p>
 </section>
 
 <section class="band">
   <div class="band-in">
-    <div class="band-copy">
+    <div class="band-copy reveal">
+      <p class="eyebrow">The problem</p>
       <h2>Four rides, one road.</h2>
       <p>
         One of you is here for the destination. One would happily take all day. One has
@@ -90,7 +92,8 @@
 
 <section class="band proof">
   <div class="band-in">
-    <div class="band-copy">
+    <div class="band-copy reveal">
+      <p class="eyebrow">When it goes wrong</p>
       <h2>The button nobody wants to press.</h2>
       <p>
         Every screen in the ride goes red until somebody answers. No signal where you
@@ -107,9 +110,23 @@
   </div>
 </section>
 
+<section class="ask">
+  <div class="wrap ask-in">
+    <div>
+      <h2>Nobody needs it until somebody does.</h2>
+      <p>Free, no ads, no feed. Put it on the phone before the ride, not after.</p>
+    </div>
+    <span class="spacer"></span>
+    <div class="cta-row" style="margin-top:0">
+      <a class="btn btn-lime" data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Download now<span class="arr" aria-hidden="true">&#8594;</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="band">
   <div class="band-in">
-    <div class="band-copy">
+    <div class="band-copy reveal">
+      <p class="eyebrow">Who does what</p>
       <h2>Somebody has to ride sweep.</h2>
       <p>
         Lead sets the pace. Marshal holds the junctions. Sweep makes sure nobody is left at
@@ -130,7 +147,8 @@
 
 <section class="row-sec">
   <div class="wrap">
-    <div class="row3">
+    <p class="eyebrow row-brow">The rest of it</p>
+    <div class="row3 reveal">
       <div>
         <h3>One code, everybody's in</h3>
         <p>Drop it in the group chat. No forms, no faff.</p>
@@ -149,7 +167,8 @@
 
 <section class="band">
   <div class="band-in">
-    <div class="band-copy">
+    <div class="band-copy reveal">
+      <p class="eyebrow">Getting out</p>
       <h2>Plan it Tuesday. Ride it Sunday.</h2>
       <p>
         Pick the place, hit Schedule, and everyone gets nudged before they oversleep.
@@ -170,7 +189,8 @@
 
 <section class="band">
   <div class="band-in">
-    <div class="band-copy">
+    <div class="band-copy reveal">
+      <p class="eyebrow">Afterwards</p>
       <h2>Your ride, receipts and all.</h2>
       <p>
         The line you actually rode, with the climb you will absolutely mention later.
@@ -185,9 +205,43 @@
   </div>
 </section>
 
+<section class="qs">
+  <div class="wrap sec">
+    <p class="eyebrow">Fair questions</p>
+    <h2>Before you install it.</h2>
+    <div class="faq reveal">
+      <details open>
+        <summary>Is it actually free, or free for now?</summary>
+        <div class="ans">Free. No ads, no feed, no streaks, nothing locked behind a card. If that ever changes, the thing you already have keeps working.</div>
+      </details>
+      <details>
+        <summary>Does it watch where I go?</summary>
+        <div class="ans">Your position goes to the riders in your ride, while the ride is running, and stops when it ends. Rides are deleted three months after they finish. The whole of it is written out in the <a href="privacy.html">privacy policy</a>, in plain words.</div>
+      </details>
+      <details>
+        <summary>What happens when the signal dies?</summary>
+        <div class="ans">The map carries on if you downloaded the area, and your trail keeps drawing regardless. An SOS queues and goes the second a bar comes back. The one thing that cannot work without signal is seeing the other riders move, because that is the signal.</div>
+      </details>
+      <details>
+        <summary>Do my friends need it too?</summary>
+        <div class="ans">For a group ride, yes. One of you hosts, drops the code in the group chat, and everyone else is in. Recording your own rides needs nobody.</div>
+      </details>
+      <details>
+        <summary>iPhone?</summary>
+        <div class="ans">Not yet. Leave an address below and you will hear when it lands. Nothing is stored on this page to do it.</div>
+      </details>
+      <details>
+        <summary>Who is behind it?</summary>
+        <div class="ans">One person in Bengaluru, riding the same roads, since 3 August 2026. <a href="why.html">Why the SOS exists</a> is the longer answer.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section id="get">
   <div class="wrap close-in">
     <div class="sec-head wide">
+      <p class="eyebrow">The app</p>
       <h2>It's out. Go and get it.</h2>
       <p class="lede">
         It spent a long time in testing with riders who told me it was rubbish until it
@@ -214,7 +268,7 @@
     </form>
 
     <div class="cta-row">
-      <a class="btn btn-lime" data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Download on Google Play</a>
+      <a class="btn btn-lime" data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Download now<span class="arr" aria-hidden="true">&#8594;</span></a>
       <a class="btn btn-ghost" href="#say">Tell me it's broken</a>
     </div>
   </div>
@@ -224,6 +278,7 @@
   <div class="wrap sec">
     <div class="fb-grid">
       <div class="sec-head">
+        <p class="eyebrow">Say something</p>
         <h2>Tell me it's wrong.</h2>
         <p class="lede">
           A bug. A road the routing is stupid about. Something you wish it did, or
@@ -385,6 +440,25 @@
       clearTimeout(rt);
       rt = setTimeout(function () { resize(); draw(); }, 160);
     });
+  }
+
+  /* Sections arrive rather than appear. The class goes on from script, so
+     with JavaScript off nothing is hidden and the page is whole. Under
+     prefers-reduced-motion the CSS cancels the move and this just marks
+     everything seen. */
+  var marks = document.querySelectorAll('.reveal');
+  if (marks.length) {
+    document.documentElement.className += ' js';
+    if (!window.IntersectionObserver || reduced) {
+      for (var m = 0; m < marks.length; m++) marks[m].className += ' seen';
+    } else {
+      var io_ = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.className += ' seen'; io_.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+      for (var n = 0; n < marks.length; n++) io_.observe(marks[n]);
+    }
   }
 
   /* The iPhone waiting list is the feedback box with one field: same promise,
