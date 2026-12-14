@@ -38,6 +38,7 @@
 
   --bar-inset: 14px;
   --bar-h: 76px;
+  --bar-pad: 10px;   /* the gap between the CTA and the bar's own edge */
   --bar-space: calc(var(--bar-h) + var(--bar-inset) + 26px);
 }
 
@@ -122,7 +123,7 @@ p{margin:0}
   background:transparent;
   border:1px solid transparent;
   box-shadow:none;
-  padding-inline:clamp(16px,2.2vw,26px);
+  padding-inline:clamp(16px,2.2vw,26px) var(--bar-pad);
   transition:background .34s ease, border-color .34s ease, box-shadow .34s ease,
              max-width .34s ease, height .34s ease, backdrop-filter .34s ease;
 }
@@ -136,7 +137,7 @@ p{margin:0}
   box-shadow:0 10px 34px rgba(0,0,0,.42);
 }
 /* Pages that do not open on the hero still have to clear the bar. */
-.topbar + section{padding-top:var(--bar-space)}
+.topbar + section:not(.hero){padding-top:var(--bar-space)}
 /* An anchor must not land behind the bar it floats over. */
 section[id]{scroll-margin-top:var(--bar-space)}
 .mark{height:30px;width:auto;flex:none}
@@ -149,7 +150,11 @@ section[id]{scroll-margin-top:var(--bar-space)}
 .nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--lime)}
 /* Column 3 explicitly: below 760px the nav is display:none, and without this
    the button is auto-placed into the empty 1fr column and stretches. */
-.topbar .btn{grid-column:3;justify-self:end;height:46px;padding:0 22px;font-size:14.5px;white-space:nowrap}
+.topbar .btn{
+  grid-column:3;justify-self:end;align-self:stretch;
+  height:auto;min-height:0;margin-block:var(--bar-pad);
+  padding:0 30px;border-radius:12px;font-size:15.5px;white-space:nowrap;
+}
 
 /* --- hero ------------------------------------------------------ */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft)}
@@ -447,16 +452,10 @@ footer{padding-block:48px 60px;border-bottom:0}
 
 /* --- the first fold ----------------------------------------------------- */
 .hero{background:#000}
-.hero-in{padding-block:var(--bar-space) 0}
+.hero-in{min-height:100svh;padding-block:var(--bar-space) 0}
 .hero h1{white-space:nowrap;font-size:min(clamp(40px,6.6vw,82px), 10.5vh)}
 .hero-copy{padding-bottom:clamp(30px,4vh,64px)}
-.hero .lede{margin-top:20px;max-width:46ch}
-.scroll-cue{
-  position:absolute;left:var(--gutter);bottom:26px;z-index:3;
-  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--ink-3);display:flex;align-items:center;gap:9px;
-}
-.scroll-cue i{font-style:normal;display:inline-block;animation:nudge 2.4s ease-in-out infinite}
+.hero .lede{margin-top:20px;max-width:50ch}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
 /* The glow follows the cursor across the fold and lights whatever is under
@@ -468,6 +467,18 @@ footer{padding-block:48px 60px;border-bottom:0}
              rgba(198,240,0,.13), rgba(198,240,0,.04) 42%, transparent 70%);
 }
 .hero:hover #glow{opacity:1}
+
+/* The product's name lights up under the cursor, left to right. The fill
+   is a child rather than a background so it can wipe. */
+.hl{position:relative;color:var(--ink);font-weight:600;transition:color .2s ease .12s}
+.hl::before{
+  content:"";position:absolute;z-index:-1;
+  left:-.14em;right:-.14em;top:-.08em;bottom:-.06em;border-radius:3px;
+  background:var(--lime);transform:scaleX(0);transform-origin:left center;
+  transition:transform .45s cubic-bezier(.4,0,.2,1);
+}
+.hl:hover{color:var(--on-lime)}
+.hl:hover::before{transform:scaleX(1)}
 
 /* --- the handsets, all cut by the fold edge -----------------------------
    A whole phone floating in a band looked like a product shot. Cropped, it
@@ -601,16 +612,15 @@ select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
   .hero h1{white-space:normal}
   .shot.crop{max-height:none}
   .hero-art .shot.crop,.band-art .shot.crop{aspect-ratio:620 / 880}
-  .scroll-cue{display:none}
-}
+  }
 @media (max-width: 760px){ .topbar .nav{display:none} }
 @media (max-width: 600px){
   :root{--bar-h:64px;--bar-inset:10px}
   .topbar .btn{padding:0 16px;font-size:13.5px;height:42px}
 }
 @media (prefers-reduced-motion: reduce){
-  .scroll-cue i{animation:none}
-  .js .reveal{opacity:1;transform:none;transition:none}
+    .js .reveal{opacity:1;transform:none;transition:none}
+  .hl::before{transition:none}
   #glow{display:none}
 }
 /* A pulled line inside an about block beats the block's own paragraph rhythm. */
