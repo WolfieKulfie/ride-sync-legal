@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Tell Ride Sync it is broken. One inbox, one person, and an answer. Nothing is stored on the page: it hands the message to your own email app.">
-<meta name="theme-color" content="#0B0B0C">
+<meta name="description" content="Contact Ride Sync, the group riding app for motorcyclists. A bug, a road the routing is stupid about, or something you wish it did. One inbox, read by the people who build it.">
+<meta name="keywords" content="contact ride sync, group riding app support, motorcycle app feedback, rev republic contact">
+<meta name="theme-color" content="#000000">
 <meta property="og:title" content="Contact Ride Sync">
-<meta property="og:description" content="A bug, a road the routing is stupid about, or something it does that annoys you. It reaches one inbox.">
+<meta property="og:description" content="A bug, a road the routing is stupid about, or something you wish it did. One inbox, read by the people who build it.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ridesync.co.in/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,11 +16,11 @@
 <meta property="og:site_name" content="Ride Sync">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contact Ride Sync">
-<meta name="twitter:description" content="One inbox, one person, and an answer.">
+<meta name="twitter:description" content="One inbox, read by the people who build the app.">
 <meta name="twitter:image" content="https://ridesync.co.in/img/share.jpg">
 <link rel="canonical" href="https://ridesync.co.in/contact.html">
 <link rel="icon" href="img/logo-rs.png">
-<title>Contact</title>
+<title>Contact Ride Sync: the group riding app for motorcyclists</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -35,10 +36,9 @@
     <nav class="nav">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="contact.html" aria-current="page">Contact</a>
+      <a href="contact.html" aria-current="page">Contact us</a>
     </nav>
-    <span class="spacer"></span>
-    <a class="btn btn-lime" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Download now<span class="arr" aria-hidden="true">&#8594;</span></a>
+    <a class="btn btn-lime" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener"><span class="lbl">Download now</span></a>
   </div>
 </header>
 
@@ -46,52 +46,44 @@
   <div class="wrap sec">
     <div class="fb-grid">
       <div class="sec-head">
-        <p class="eyebrow">Contact</p>
-        <h2>Tell me it's wrong.</h2>
+        <h2>Tell us it's wrong.</h2>
         <p class="lede">
-          A bug. A road the routing is stupid about. Something you wish it did, or
-          something it does that annoys you. There is no support desk and no ticket
-          number. It reaches one inbox, and I answer it myself.
+          A bug. A road the routing is stupid about. Something you wish Ride Sync did, or
+          something it does that annoys you on every ride. It lands in one inbox and it is
+          read by the people who can change it.
         </p>
-        <p class="fb-note">
-          Nothing is stored on this page. Press send and your own email app opens with
-          the message already written, so you can see exactly what leaves.
-        </p>
-        <div class="standfirst" style="margin-top:34px">
-          <span><b>Inbox</b> revrepublic24@gmail.com</span>
-          <span><b>Answered by</b> the person who built it</span>
-          <span><b>Based</b> Bengaluru</span>
-        </div>
       </div>
 
       <form id="fb" novalidate>
         <div class="field">
-          <label id="kind-label">What is this?</label>
-          <div class="kinds" role="group" aria-labelledby="kind-label">
-            <button type="button" class="kind" id="k-bug" data-kind="Something's broken" aria-pressed="true">Something's broken</button>
-            <button type="button" class="kind" id="k-idea" data-kind="An idea" aria-pressed="false">An idea</button>
-            <button type="button" class="kind" id="k-other" data-kind="Something else" aria-pressed="false">Something else</button>
-          </div>
+          <label for="fb-kind">What is this about</label>
+          <select id="fb-kind" name="kind">
+            <option>Something's broken</option>
+            <option>An idea</option>
+            <option>A road the routing gets wrong</option>
+            <option>Press or partnership</option>
+            <option>Something else</option>
+          </select>
         </div>
 
         <div class="field">
           <label for="fb-name">Your name</label>
-          <input type="text" id="fb-name" name="name" autocomplete="name" placeholder="What your riding group calls you">
+          <input type="text" id="fb-name" name="name" autocomplete="name" placeholder="Type your full name">
         </div>
 
         <div class="field">
-          <label for="fb-email">Email, so you can be answered</label>
+          <label for="fb-email">Your email address</label>
           <input type="email" id="fb-email" name="email" autocomplete="email" placeholder="you@example.com">
+          <p class="hint">So we can answer you.</p>
         </div>
 
         <div class="field">
           <label for="fb-msg">Your message</label>
-          <textarea id="fb-msg" name="message" placeholder="What happened, and what you were doing at the time."></textarea>
+          <textarea id="fb-msg" name="message"></textarea>
         </div>
 
         <div class="fb-actions">
-          <button type="submit" class="btn btn-lime" id="fb-send">Send it</button>
-          <button type="button" class="btn btn-ghost" id="fb-copy">Copy instead</button>
+          <button type="submit" class="btn btn-lime" id="fb-send"><span class="lbl">Send it</span></button>
         </div>
         <p class="fb-status" id="fb-status" role="status" aria-live="polite" hidden></p>
       </form>
@@ -99,33 +91,31 @@
   </div>
 </section>
 
-<section class="qs">
-  <div class="wrap sec">
-    <p class="eyebrow">Two other things people write in about</p>
-    <h2>Before you do.</h2>
-    <div class="faq">
-      <details>
-        <summary>I want my account and everything on it gone.</summary>
-        <div class="ans">You do not have to ask anyone. It is a button in the app, and the steps are written out on <a href="delete-account.html">the delete page</a>. It takes the rides, the groups and the profile with it.</div>
-      </details>
-      <details>
-        <summary>You are asking for an SOS contact. Why.</summary>
-        <div class="ans">So the people running a ride can reach somebody if you come off, and so an ambulance crew is not guessing your blood group. Who sees it and when is written out in the <a href="privacy.html">privacy policy</a>, and <a href="about.html">the longer answer is here</a>.</div>
-      </details>
-    </div>
-  </div>
-</section>
-
 <footer>
-  <div class="wrap foot">
-    <img class="footmark" src="img/logo-lockup.png" alt="" aria-hidden="true">
-    <span class="foot-meta">Ride Sync, by Rev Republic</span>
-    <span class="spacer"></span>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="delete-account.html">Delete your account</a>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <img class="footmark" src="img/logo-lockup.png" alt="Ride Sync">
+        <p class="foot-by">Ride Sync is made by Rev Republic, in Bengaluru, and ridden on the same roads it was built for.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Ride Sync</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact us</a>
+        <a href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Get it on Google Play</a>
+      </div>
+      <div class="foot-col">
+        <h4>The app</h4>
+        <a href="index.html#faq">Group ride app, explained</a>
+        <a href="about.html">Why we built the SOS</a>
+        <a href="privacy.html">Privacy policy</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <p>Ride Sync is a free group riding app for motorcyclists: live group tracking on one map, turn by turn navigation on a shared route, offline maps, ride recording and a one tap SOS. Android 8.0 and up, up to twelve riders a ride. Built in Bengaluru, for riders anywhere.</p>
+      <span>&copy; 2026 Rev Republic</span>
+    </div>
   </div>
 </footer>
 
@@ -133,21 +123,22 @@
 (function () {
   'use strict';
 
+  var bar = document.querySelector('.topbar');
+  if (bar) {
+    var stuck = false;
+    var onScroll = function () {
+      var want = (window.pageYOffset || document.documentElement.scrollTop) > 24;
+      if (want !== stuck) { stuck = want; bar.className = want ? 'topbar stuck' : 'topbar'; }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   /* The box keeps no server: it composes the message and hands it to the
-     visitor's own mail app, with a clipboard fallback for the phones that
-     have no mail app set up. */
+     visitor's own mail app. */
   var INBOX = 'revrepublic24@gmail.com';
   var form = document.getElementById('fb');
   var statusEl = document.getElementById('fb-status');
-  var kindBtns = Array.prototype.slice.call(document.querySelectorAll('.kind'));
-  var kind = "Something's broken";
-
-  kindBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      kindBtns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-      kind = b.getAttribute('data-kind');
-    });
-  });
 
   function say(text, isError) {
     statusEl.textContent = text;
@@ -155,48 +146,21 @@
     statusEl.hidden = false;
   }
 
-  function collect() {
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var kind = document.getElementById('fb-kind').value;
     var name = document.getElementById('fb-name').value.trim();
     var email = document.getElementById('fb-email').value.trim();
     var msg = document.getElementById('fb-msg').value.trim();
-    if (!msg) { say('Write something first. Even one line.', true); return null; }
+    if (!msg) { say('Write something first. Even one line.', true); return; }
     var body = msg + '\n\n--\n'
       + 'From: ' + (name || 'someone who did not say')
       + '\nReply to: ' + (email || 'no email given')
       + '\nSent from the Ride Sync site';
-    return { subject: 'Ride Sync: ' + kind, body: body };
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var m = collect();
-    if (!m) return;
     window.location.href = 'mailto:' + INBOX
-      + '?subject=' + encodeURIComponent(m.subject)
-      + '&body=' + encodeURIComponent(m.body);
-    say('Your email app should be opening. Nothing sends until you press send there.');
-  });
-
-  document.getElementById('fb-copy').addEventListener('click', function () {
-    var m = collect();
-    if (!m) return;
-    var text = 'To: ' + INBOX + '\nSubject: ' + m.subject + '\n\n' + m.body;
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-      document.body.removeChild(ta);
-      if (ok) say('Copied. Paste it into an email to ' + INBOX + '.');
-      else say('Could not copy it. Email ' + INBOX + ' directly.', true);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        say('Copied. Paste it into an email to ' + INBOX + '.');
-      })['catch'](fallback);
-    } else { fallback(); }
+      + '?subject=' + encodeURIComponent('Ride Sync: ' + kind)
+      + '&body=' + encodeURIComponent(body);
+    say('Your email app is opening. Nothing sends until you press send there.');
   });
 })();
 </script>

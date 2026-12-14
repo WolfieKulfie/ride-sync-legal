@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Ride Sync: group rides on one live map, with the gap to every rider in kilometres, an SOS the whole group sees, and a trail that keeps drawing with no signal. Free on Google Play.">
-<meta name="theme-color" content="#0B0B0C">
-<meta property="og:title" content="Ride Sync">
-<meta property="og:description" content="Ride together. Record everything. Post nothing.">
+<meta name="description" content="Ride Sync is a free group riding app for motorcyclists. Live group tracking on one map, turn by turn navigation on a shared route, offline maps, ride recording and a one tap SOS the whole group sees. Free on Google Play.">
+<meta name="keywords" content="group ride app, group riding app, motorcycle group ride app, best group riding app, motorcycle navigation app, live group tracking, bike ride tracker, offline maps motorcycle, SOS riding app, ride sync">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Ride Sync: the group riding app that keeps the whole group on one map">
+<meta property="og:description" content="Live group tracking, a shared route, offline maps and a one tap SOS. Free on Google Play.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ridesync.co.in/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -14,16 +15,19 @@
 <meta property="og:url" content="https://ridesync.co.in/">
 <meta property="og:site_name" content="Ride Sync">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ride Sync">
-<meta name="twitter:description" content="Group rides on one live map, with the gap to every rider in kilometres. Free on Google Play.">
+<meta name="twitter:title" content="Ride Sync: group riding app for motorcyclists">
+<meta name="twitter:description" content="Live group tracking on one map, a shared route, offline maps and a one tap SOS. Free on Google Play.">
 <meta name="twitter:image" content="https://ridesync.co.in/img/share.jpg">
 <link rel="canonical" href="https://ridesync.co.in/">
 <link rel="icon" href="img/logo-rs.png">
-<title>Ride Sync</title>
+<title>Ride Sync: group riding app for motorcyclists, with live group tracking and SOS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ride Sync","operatingSystem":"Android 8.0 and up","applicationCategory":"TravelApplication","description":"A free group riding app for motorcyclists: live group tracking on one map, turn by turn navigation on a shared route, offline maps, ride recording and a one tap SOS the whole group sees.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"url":"https://ridesync.co.in/","downloadUrl":"https://play.google.com/store/apps/details?id=com.ridesync.rider","publisher":{"@type":"Organization","name":"Rev Republic","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"}}}
+</script>
 </head>
 <body>
 
@@ -35,34 +39,26 @@
     <nav class="nav">
       <a href="index.html" aria-current="page">Home</a>
       <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="contact.html">Contact us</a>
     </nav>
-    <span class="spacer"></span>
-    <a class="btn btn-lime" data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Download now<span class="arr" aria-hidden="true">&#8594;</span></a>
+    <a class="btn btn-lime" data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener"><span class="lbl">Download now</span></a>
   </div>
 </header>
 
 <section class="hero">
   <canvas id="trace" aria-hidden="true"></canvas>
+  <div id="glow" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="eyebrow">Android &middot; free &middot; on Google Play</p>
-      <h1>Ride together.<br>Record everything.<br><em>Post nothing.</em></h1>
+      <h1>Keep the whole group<br>on <em>one live map</em>.</h1>
       <p class="lede">
-        The big blue one is better at navigation. Obviously. It has more engineers than
-        I have users. What it will not do is hold six riders together on a bad road, or
-        keep drawing your line after the signal gives up. So I went and built the parts
-        nobody else could be bothered with.
+        Ride Sync is a free group riding app for motorcyclists. One route, every
+        rider on it, and an SOS the whole group cannot miss.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-lime" data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Download now<span class="arr" aria-hidden="true">&#8594;</span></a>
-        <a class="btn btn-ghost" href="about.html">Why the SOS exists</a>
-      </div>
-      <p class="fineprint">Android &middot; free &middot; no ads &middot; no feed &middot; no streaks</p>
     </div>
     <div class="hero-art">
       <div class="shot bleed crop">
-        <img src="img/s-live.jpg" width="620" height="1343" alt="Navigating a group ride on the highway: the shared route drawn ahead, five riders strung out along it as lettered discs labelled with how far ahead or behind they are, the next turn onto Nandi Hills Road at the top, speed and arrival time.">
+        <img src="img/s-live.jpg" width="620" height="1343" alt="Group ride navigation in Ride Sync: the shared route drawn ahead, five riders strung along it as lettered discs labelled with how far ahead or behind they are, the next turn at the top, speed and arrival time.">
       </div>
     </div>
   </div>
@@ -71,16 +67,15 @@
 
 <section class="statement">
   <div class="wrap sec">
-    <p class="eyebrow">The problem</p>
     <div class="statement-in reveal">
-      <h2>Four rides,<br>one road.</h2>
+      <h2>A group ride is<br>four rides at once.</h2>
       <div>
         <p class="lede big">
-          One of you is here for the destination. One would happily take all day. One has
-          pulled over to film the corner. Right now the fast one waits at junctions and
-          the slow one rides scared, and everybody calls that a group ride.
+          Someone is chasing the destination. Someone would happily take all day.
+          Someone has pulled over to film the corner everybody else just took. The
+          usual fix is to ask all of them to ride at a speed none of them chose.
         </p>
-        <p class="statement-tag">The whole app is an argument with that sentence.</p>
+        <p class="statement-tag">We thought the map should do that work, not the riders.</p>
       </div>
     </div>
   </div>
@@ -89,51 +84,37 @@
 <section class="band proof">
   <div class="band-in">
     <div class="band-copy reveal">
-      <p class="eyebrow">When it goes wrong</p>
-      <h2>The button nobody wants to press.</h2>
+      <h2>When it goes wrong,<br>everybody finds out.</h2>
       <p>
-        Every screen in the ride goes red until somebody answers. No signal where you
-        came off? It queues, and goes the second a bar comes back.
+        One press turns every screen in the ride red, and keeps it red until somebody
+        answers. It reaches phones with the app shut. No signal where you came off? It
+        waits, and goes the second a bar comes back.
       </p>
-      <p class="proof-quote">An SOS nobody receives is the same as an SOS nobody sends.</p>
-      <p class="proof-link"><a href="about.html">Why the SOS exists</a></p>
+      <p class="proof-quote">Not a notification. The screen, until somebody answers.</p>
     </div>
     <div class="band-art">
-      <div class="shot bleed">
-        <img src="img/s-sos.jpg" width="620" height="1343" loading="lazy" alt="An SOS over the navigation screen: a red card reading Johnny needs help, 150 m ahead of you, with buttons reading On my way and Call Johnny.">
+      <div class="shot bleed crop">
+        <img src="img/s-sos.jpg" width="620" height="1343" loading="lazy" alt="An SOS over the navigation screen in Ride Sync: a red card reading Johnny needs help, 150 m ahead of you, with buttons reading On my way and Call Johnny.">
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="ask">
-  <div class="wrap ask-in">
-    <div>
-      <h2>Nobody needs it until somebody does.</h2>
-      <p>Free, and installing it takes less time than the group chat spends picking a date.</p>
-    </div>
-    <span class="spacer"></span>
-    <div class="cta-row" style="margin-top:0">
-      <a class="btn btn-lime" data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Download now<span class="arr" aria-hidden="true">&#8594;</span></a>
     </div>
   </div>
 </section>
 
 <section class="row-sec">
   <div class="wrap">
-    <p class="eyebrow row-brow">The rest of it</p>
-    <div class="row3 reveal">
-      <div>
-        <h3>One code, everybody's in</h3>
-        <p>Drop it in the group chat. No forms, no faff.</p>
+    <h2 class="reveal">The three things<br>you use every ride.</h2>
+    <div class="cards3 reveal">
+      <div class="card">
+        <h3>One code,<br>everybody's in</h3>
+        <p>Drop it in the group chat. No forms, no accounts to approve, up to twelve riders.</p>
       </div>
-      <div>
-        <h3>Tell them without stopping</h3>
-        <p>Fuel, food, photo stop. One tap and five riders stop wondering.</p>
+      <div class="card">
+        <h3>Tell them<br>without stopping</h3>
+        <p>Fuel, food, photo stop. One tap, and five riders stop wondering where you went.</p>
       </div>
-      <div>
-        <h3>No bars, no problem</h3>
-        <p>Karnataka is 18 MB. Download it and the map carries on regardless.</p>
+      <div class="card">
+        <h3>No bars,<br>no problem</h3>
+        <p>Karnataka is 18 MB. Download the area and the map carries on where the signal does not.</p>
       </div>
     </div>
   </div>
@@ -142,145 +123,125 @@
 <section class="band">
   <div class="band-in">
     <div class="band-copy reveal">
-      <p class="eyebrow">Getting out</p>
-      <h2>Most rides die in the group chat.</h2>
+      <h2>Ride with people<br>you have not met.</h2>
       <p>
-        Forty messages, no date, nobody committed. Pick the place, hit Schedule, and the
-        app does the nagging instead of you.
+        Most rides die in the group chat. Forty messages, no date, nobody committed. Put
+        it on the map instead: schedule the ride, make it public, and riders in your city
+        ask to come along in one tap.
       </p>
       <div class="facts">
-        <div><span>Reminds</span>the group 12 hours, 90 minutes and 30 minutes out</div>
-        <div><span>Or</span>make it public, and riders in your city ask to join in one tap. You decide who comes.</div>
+        <div><span>Nearby</span>riders in your city see the ride, never where you are meeting</div>
+        <div><span>Your call</span>every request is yours to approve or ignore</div>
       </div>
     </div>
     <div class="band-art">
-      <div class="shot bleed">
-        <img src="img/s-host.jpg" width="620" height="1343" loading="lazy" alt="Host a ride: the route to Nandi Hills previewed on a map, the ride named Nandi Hills ride, a choice between Ride now and Schedule, the meeting point and where it goes.">
+      <div class="shot bleed crop">
+        <img src="img/s-near.png" width="786" height="1746" loading="lazy" alt="Rides near you in Ride Sync: a public group ride called Nandi sunrise, about 6 km away, leaving today at 9:10 am, hosted by Wolfie on an Interceptor 650, with 7 of 12 places open.">
       </div>
     </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="band-in">
-    <div class="band-copy reveal">
-      <p class="eyebrow">Afterwards</p>
-      <h2>Nobody believes the climb.</h2>
-      <p>
-        The line you actually rode, with the numbers to end the argument. Export it to
-        Strava or a Garmin, or keep it to yourself.
-      </p>
-    </div>
-    <div class="band-art">
-      <div class="shot bleed">
-        <img src="img/s-saved.jpg" width="620" height="1343" loading="lazy" alt="Ride completed: the Nandi sunrise run traced on a map, with distance, moving time, average speed and altitude.">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="qs">
+<section class="qs" id="faq">
   <div class="wrap sec">
-    <p class="eyebrow">Fair questions</p>
-    <h2>Before you install it.</h2>
+    <h2>FAQ</h2>
     <div class="faq reveal">
       <details open>
-        <summary>Is it actually free, or free for now?</summary>
-        <div class="ans">Free. No ads, no feed, no streaks, nothing locked behind a card. If that ever changes, the thing you already have keeps working.</div>
+        <summary>What is Ride Sync?</summary>
+        <div class="ans">
+          <p>Ride Sync is a free group riding app for motorcyclists, built for the ride itself rather than the bit afterwards. One rider hosts, everyone else joins with a six letter code, and from then on the whole group is on one live map: the same route drawn ahead of all of you, every rider shown with the gap between you in kilometres, turn by turn navigation, and a one tap SOS that reaches the entire group at once.</p>
+          <p>It also records your own rides, with distance, moving time, average and top speed and climb, and it works on downloaded maps when the signal gives up. It is free on Google Play, there are no adverts, there is no feed and there is nothing to subscribe to.</p>
+        </div>
       </details>
       <details>
-        <summary>Does it watch where I go?</summary>
-        <div class="ans">Your position goes to the riders in your ride, while the ride is running, and stops when it ends. Rides are deleted three months after they finish. The whole of it is written out in the <a href="privacy.html">privacy policy</a>, in plain words.</div>
+        <summary>What does a group riding app do that a navigation app does not?</summary>
+        <div class="ans">
+          <p>A navigation app is built for one person going from A to B, and it is very good at that. It has no idea that the five people behind you are part of the same ride. So the group ends up held together by phone calls at junctions, and by the fastest rider stopping every ten minutes to count headlights.</p>
+          <p>Ride Sync holds the group instead. Everyone follows the same route, so nobody is navigating alone. Everybody can see where everybody else is, so stopping to take a photograph is not a crisis. Status goes out in one tap: fuel, food, a break. And when something goes wrong, the alert is not a notification somebody can scroll past, it is the screen until a rider answers it.</p>
+        </div>
       </details>
       <details>
-        <summary>What happens when the signal dies?</summary>
-        <div class="ans">The map carries on if you downloaded the area, and your trail keeps drawing regardless. An SOS queues and goes the second a bar comes back. The one thing that cannot work without signal is seeing the other riders move, because that is the signal.</div>
+        <summary>Is Ride Sync free?</summary>
+        <div class="ans">
+          <p>Free. No adverts, no feed, no streaks, nothing locked behind a card, and no trial that quietly ends. If that ever changes we will say so here first, and the thing you already have will keep working.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does Ride Sync track where I go?</summary>
+        <div class="ans">
+          <p>Your position goes to the riders in your ride, while that ride is running, and it stops when the ride ends. It does not go to anybody else, it is not sold, and there is no advertising business attached to it. Rides are deleted three months after they finish.</p>
+          <p>Riders you have not met see even less: on a public ride, somebody browsing nearby rides is told roughly how far away it is and nothing more. Not the meeting point, not the route, not where anyone is. The whole of it is written out in the <a href="privacy.html">privacy policy</a>, in plain words.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does it work without mobile signal?</summary>
+        <div class="ans">
+          <p>Mostly, yes, which is the point. Download the area before you leave and the map keeps drawing on a road with no bars. Your own trail keeps recording regardless, because that comes from the phone's GPS and not from the network. An SOS queues and sends itself the moment a bar comes back.</p>
+          <p>The one thing that cannot work without signal is watching the other riders move, because that is the signal. When it returns, everybody snaps back into place.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How do riders join my group ride?</summary>
+        <div class="ans">
+          <p>Two ways. A six letter code you drop into the group chat, which is one tap for everybody receiving it, with no account to approve and no form to fill in. Up to twelve riders on a ride.</p>
+          <p>Or you make the ride public, and riders in your city find it under Rides near you and ask to come along. You see who is asking before you decide, and you decide. The meeting point is only shared once you say yes.</p>
+        </div>
       </details>
       <details>
         <summary>Who is in charge on a ride?</summary>
-        <div class="ans">Whoever hosts it, and they can hand out three jobs: lead sets the pace, marshal holds the junctions, sweep makes sure nobody is left at the last petrol pump. The people doing those jobs can see a rider's blood group and who to call, if it ever comes to that.</div>
+        <div class="ans">
+          <p>Whoever hosts it. They can hand out three jobs: lead sets the pace, marshal holds the junctions, sweep makes sure nobody is still at the last petrol pump. The riders doing those jobs can see a rider's blood group and who to call, which matters exactly once and matters a great deal that once.</p>
+        </div>
       </details>
       <details>
-        <summary>How do people get into my ride?</summary>
-        <div class="ans">A six-letter code you drop in the group chat. No forms, no accounts to approve, up to twelve riders. Or make the ride public and riders in your city ask to join in one tap, and you decide who comes.</div>
+        <summary>Do my friends need the app too?</summary>
+        <div class="ans">
+          <p>For a group ride, yes. One of you hosts, drops the code into the group chat, and the rest are in. Recording your own rides, saving places and navigating needs nobody else at all.</p>
+        </div>
       </details>
       <details>
-        <summary>Do my friends need it too?</summary>
-        <div class="ans">For a group ride, yes. One of you hosts, drops the code in the group chat, and everyone else is in. Recording your own rides needs nobody.</div>
+        <summary>Is Ride Sync available on iPhone?</summary>
+        <div class="ans">
+          <p>Not yet. Ride Sync is on Android 8.0 and up today, and the iPhone version is the thing we are asked for most. Leave your email address and we will tell you the day it reaches the App Store.</p>
+          <form class="waitlist" id="wl" novalidate>
+            <label for="wl-email">Your email address</label>
+            <div class="waitlist-row">
+              <input type="email" id="wl-email" name="email" autocomplete="email" placeholder="you@example.com">
+              <button type="submit" class="btn btn-ghost">Put me on the list</button>
+            </div>
+            <p class="waitlist-note" id="wl-note" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </details>
-      <details>
-        <summary>iPhone?</summary>
-        <div class="ans">Not yet. Leave an address below and you will hear when it lands. Nothing is stored on this page to do it.</div>
-      </details>
-      <details>
-        <summary>Who is behind it?</summary>
-        <div class="ans">One person in Bengaluru, riding the same roads, since 3 August 2026. <a href="about.html">Why the SOS exists</a> is the longer answer.</div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section id="get">
-  <div class="wrap close-in">
-    <div class="sec-head wide">
-      <p class="eyebrow">The app</p>
-      <h2>It's out. Go and get it.</h2>
-      <p class="lede">
-        It spent a long time in testing with riders who told me it was rubbish until it
-        wasn't. Here it is anyway.
-      </p>
-    </div>
-
-    <dl class="specs">
-      <div><dt>Android</dt><dd>8.0 and up</dd></div>
-      <div><dt>iPhone</dt><dd>Not yet</dd></div>
-      <div><dt>Riders</dt><dd>12 per ride</dd></div>
-    </dl>
-
-    <form class="waitlist" id="wl" novalidate>
-      <label for="wl-email">On an iPhone? Leave an address and I will tell you when it lands.</label>
-      <div class="waitlist-row">
-        <input type="email" id="wl-email" name="email" autocomplete="email" placeholder="you@example.com">
-        <button type="submit" class="btn btn-ghost">Tell me when</button>
-      </div>
-      <p class="waitlist-note" id="wl-note">
-        Nothing is stored on this page. It opens your own email app with the message written,
-        so you can see exactly what leaves.
-      </p>
-    </form>
-
-    <div class="cta-row">
-      <a class="btn btn-lime" data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Download now<span class="arr" aria-hidden="true">&#8594;</span></a>
-      <a class="btn btn-ghost" href="contact.html">Tell me it&#39;s broken</a>
-    </div>
-  </div>
-</section>
-
-<section class="feedback">
-  <div class="wrap sec">
-    <div class="sec-head wide">
-      <p class="eyebrow">Contact</p>
-      <h2>Tell me it's wrong.</h2>
-      <p class="lede">
-        A bug, a road the routing is stupid about, or something it does that annoys you.
-        It reaches one inbox, and I answer it myself.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-ghost" href="contact.html">Tell me it's broken<span class="arr" aria-hidden="true">&#8594;</span></a>
-      </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap foot">
-    <img class="footmark" src="img/logo-lockup.png" alt="" aria-hidden="true">
-    <span class="foot-meta">Ride Sync, by Rev Republic</span>
-    <span class="spacer"></span>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="delete-account.html">Delete your account</a>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <img class="footmark" src="img/logo-lockup.png" alt="Ride Sync">
+        <p class="foot-by">Ride Sync is made by Rev Republic, in Bengaluru, and ridden on the same roads it was built for.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Ride Sync</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact us</a>
+        <a data-count="get_app" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener">Get it on Google Play</a>
+      </div>
+      <div class="foot-col">
+        <h4>The app</h4>
+        <a href="index.html#faq">Group ride app, explained</a>
+        <a href="about.html">Why we built the SOS</a>
+        <a href="privacy.html">Privacy policy</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <p>Ride Sync is a free group riding app for motorcyclists: live group tracking on one map, turn by turn navigation on a shared route, offline maps, ride recording and a one tap SOS. Android 8.0 and up, up to twelve riders a ride. Built in Bengaluru, for riders anywhere.</p>
+      <span>&copy; 2026 Rev Republic</span>
+    </div>
   </div>
 </footer>
 
@@ -288,45 +249,53 @@
 (function () {
   'use strict';
 
-  /* The page's one authored moment: the icon's topographic ground with a
-     recorded trail across it, drawn complete on the first frame so the hero
-     is whole at rest. Only the recording head moves. */
-  var canvas = document.getElementById('trace');
-  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* The hero's ground: contour lines, the same thing the app draws behind
+     its own panels. Nothing moves. The only motion on the fold is the glow
+     under the cursor, and that is CSS. */
+  var canvas = document.getElementById('trace');
+  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+
   if (ctx) {
-    var W = 0, H = 0, dpr = 1, path = [], rings = [];
+    var W = 0, H = 0, dpr = 1, rings = [];
 
     function seeded(seed) {
       var s = seed;
       return function () { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
     }
 
+    /* Contours of a made-up piece of ground: a few peaks of different size,
+       each ring given its own wobble so they are not nested copies of one
+       shape, which is what a real survey map looks like and the old one
+       did not. */
     function build(rnd) {
       rings = [];
       var peaks = [
-        { x: 0.20, y: 0.26, n: 12, r: 0.05, step: 0.034 },
-        { x: 0.78, y: 0.70, n: 14, r: 0.04, step: 0.038 }
+        { x: 0.13, y: 0.18, n: 20, r: 0.03, step: 0.030, sq: 0.70 },
+        { x: 0.86, y: 0.76, n: 22, r: 0.02, step: 0.027, sq: 0.80 },
+        { x: 0.52, y: 1.06, n: 16, r: 0.04, step: 0.036, sq: 0.64 },
+        { x: 1.02, y: 0.12, n: 14, r: 0.03, step: 0.033, sq: 0.72 },
+        { x: 0.30, y: 0.72, n: 11, r: 0.02, step: 0.024, sq: 0.86 }
       ];
       for (var p = 0; p < peaks.length; p++) {
-        var pk = peaks[p], wob = [rnd() * 6.28, rnd() * 6.28, rnd() * 6.28];
+        var pk = peaks[p];
+        var ph = [rnd() * 6.28, rnd() * 6.28, rnd() * 6.28, rnd() * 6.28];
         for (var i = 0; i < pk.n; i++) {
-          var base = pk.r + i * pk.step, pts = [];
-          for (var a = 0; a <= 72; a++) {
-            var t = (a / 72) * Math.PI * 2;
-            var rr = base * (1 + 0.21 * Math.sin(t * 3 + wob[0])
-                               + 0.13 * Math.sin(t * 5 + wob[1])
-                               + 0.08 * Math.sin(t * 2 + wob[2]));
-            pts.push([pk.x + rr * Math.cos(t) * 0.74, pk.y + rr * Math.sin(t)]);
+          var base = pk.r + i * pk.step;
+          var grow = 1 + i * 0.055;            /* outer rings wander more */
+          var pts = [];
+          for (var a = 0; a <= 96; a++) {
+            var t = (a / 96) * Math.PI * 2;
+            var rr = base * (1
+              + 0.16 * grow * Math.sin(t * 2 + ph[0])
+              + 0.11 * grow * Math.sin(t * 3 + ph[1] + i * 0.09)
+              + 0.07 * grow * Math.sin(t * 5 + ph[2])
+              + 0.04 * grow * Math.sin(t * 8 + ph[3] - i * 0.06));
+            pts.push([pk.x + rr * Math.cos(t) * pk.sq, pk.y + rr * Math.sin(t)]);
           }
-          rings.push(pts);
+          rings.push([pts, i]);
         }
-      }
-      path = [];
-      for (var k = 0; k <= 46; k++) {
-        var u = k / 46;
-        path.push([0.28 + 0.19 * Math.sin(u * 12.5) + u * 0.46, 1.08 - u * 1.2]);
       }
     }
 
@@ -337,62 +306,64 @@
       H = Math.max(1, Math.round(rect.height));
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      build(seeded(20261123));
+      build(seeded(20261215));
+      draw();
     }
-
-    function stroke(pts, close) {
-      ctx.beginPath();
-      for (var i = 0; i < pts.length; i++) {
-        var x = pts[i][0] * W, y = pts[i][1] * H;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      if (close) ctx.closePath();
-      ctx.stroke();
-    }
-
-    var head = 0, last = 0;
 
     function draw() {
       ctx.clearRect(0, 0, W, H);
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(198,240,0,0.075)';
-      for (var i = 0; i < rings.length; i++) stroke(rings[i], true);
-
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = 7; stroke(path, false);
-      ctx.strokeStyle = 'rgba(198,240,0,0.30)'; ctx.lineWidth = 3.5; stroke(path, false);
-
-      if (!reduced) {
-        var idx = head * (path.length - 1), i0 = Math.floor(idx), f = idx - i0;
-        var a = path[Math.min(i0, path.length - 1)], b = path[Math.min(i0 + 1, path.length - 1)];
-        var hx = (a[0] + (b[0] - a[0]) * f) * W, hy = (a[1] + (b[1] - a[1]) * f) * H;
-        var g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 46);
-        g.addColorStop(0, 'rgba(198,240,0,0.34)'); g.addColorStop(1, 'rgba(198,240,0,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, 46, 0, 6.2832); ctx.fill();
-        ctx.fillStyle = 'rgba(198,240,0,0.9)';
-        ctx.beginPath(); ctx.arc(hx, hy, 3.4, 0, 6.2832); ctx.fill();
+      ctx.lineJoin = 'round';
+      for (var r = 0; r < rings.length; r++) {
+        var pts = rings[r][0], idx = rings[r][1];
+        /* every fifth contour is an index line, as on a survey sheet */
+        var index = idx % 5 === 0;
+        ctx.lineWidth = index ? 1.5 : 1;
+        ctx.strokeStyle = index ? 'rgba(198,240,0,0.105)' : 'rgba(198,240,0,0.062)';
+        ctx.beginPath();
+        for (var i = 0; i < pts.length; i++) {
+          var x = pts[i][0] * W, y = pts[i][1] * H;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
       }
     }
 
-    function tick(now) {
-      if (now - last > 33) { head = (head + 0.0022) % 1; last = now; draw(); }
-      requestAnimationFrame(tick);
-    }
-
-    resize(); draw();
-    if (!reduced) requestAnimationFrame(tick);
-
+    resize();
     var rt;
     window.addEventListener('resize', function () {
       clearTimeout(rt);
-      rt = setTimeout(function () { resize(); draw(); }, 160);
+      rt = setTimeout(resize, 160);
     });
   }
 
+  /* The glow sits under the cursor and lights whatever is beneath it. */
+  var hero = document.querySelector('.hero');
+  var glow = document.getElementById('glow');
+  if (hero && glow && !reduced) {
+    hero.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var b = hero.getBoundingClientRect();
+      glow.style.setProperty('--gx', (e.clientX - b.left) + 'px');
+      glow.style.setProperty('--gy', (e.clientY - b.top) + 'px');
+    });
+  }
+
+  /* The bar is only its contents at the top of the page, and condenses into
+     the Glass panel once the page has moved. */
+  var bar = document.querySelector('.topbar');
+  if (bar) {
+    var stuck = false;
+    var onScroll = function () {
+      var want = (window.pageYOffset || document.documentElement.scrollTop) > 24;
+      if (want !== stuck) { stuck = want; bar.className = want ? 'topbar stuck' : 'topbar'; }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   /* Sections arrive rather than appear. The class goes on from script, so
-     with JavaScript off nothing is hidden and the page is whole. Under
-     prefers-reduced-motion the CSS cancels the move and this just marks
-     everything seen. */
+     with JavaScript off nothing is hidden and the page is whole. */
   var marks = document.querySelectorAll('.reveal');
   if (marks.length) {
     document.documentElement.className += ' js';
@@ -408,8 +379,8 @@
     }
   }
 
-  /* The iPhone waiting list is the feedback box with one field: same promise,
-     same mechanism, nothing kept here. */
+  /* The iPhone list keeps nothing here: it hands the message to the
+     visitor's own mail app, so they can see what leaves. */
   var wl = document.getElementById('wl');
   if (wl) {
     wl.addEventListener('submit', function (e) {
@@ -424,7 +395,7 @@
       window.location.href = 'mailto:revrepublic24@gmail.com'
         + '?subject=' + encodeURIComponent('Ride Sync: tell me when iPhone lands')
         + '&body=' + encodeURIComponent('Put me on the list.\n\nReply to: ' + addr + '\nSent from the Ride Sync site');
-      note.textContent = 'Your email app should be opening. Nothing sends until you press send there.';
+      note.textContent = 'Your email app is opening. Nothing sends until you press send there.';
       note.className = 'waitlist-note ok';
     });
   }

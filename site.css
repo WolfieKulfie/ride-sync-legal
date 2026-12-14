@@ -111,17 +111,29 @@ p{margin:0}
   left:var(--bar-inset);right:var(--bar-inset);
   pointer-events:none;
 }
+/* At the top of the page the bar is only its contents. Past the first
+   scroll it condenses into the app's Glass panel. One class, two states. */
 .topbar-in{
   pointer-events:auto;
-  display:flex;align-items:center;gap:14px;height:var(--bar-h);
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;
+  height:var(--bar-h);
   max-width:var(--max);margin-inline:auto;
   border-radius:22px;
+  background:transparent;
+  border:1px solid transparent;
+  box-shadow:none;
+  padding-inline:clamp(16px,2.2vw,26px);
+  transition:background .34s ease, border-color .34s ease, box-shadow .34s ease,
+             max-width .34s ease, height .34s ease, backdrop-filter .34s ease;
+}
+.topbar.stuck .topbar-in{
+  max-width:calc(var(--max) - 120px);
+  height:calc(var(--bar-h) - 12px);
   background:rgba(17,18,21,.72);
-  border:1px solid rgba(245,245,243,.10);
+  border-color:rgba(245,245,243,.10);
   backdrop-filter:blur(18px) saturate(140%);
   -webkit-backdrop-filter:blur(18px) saturate(140%);
   box-shadow:0 10px 34px rgba(0,0,0,.42);
-  padding-inline:clamp(16px,2.2vw,26px);
 }
 /* Pages that do not open on the hero still have to clear the bar. */
 .topbar + section{padding-top:var(--bar-space)}
@@ -131,12 +143,13 @@ section[id]{scroll-margin-top:var(--bar-space)}
 .footmark{height:54px;width:auto;flex:none}
 .brand{display:flex;align-items:center;gap:13px}
 .brand .name{display:none}
-.nav{display:flex;gap:26px;margin-left:30px}
+.nav{display:flex;gap:30px;justify-content:center}
 .nav a{font-size:14.5px;color:var(--ink-2);padding-block:6px;border-bottom:2px solid transparent;white-space:nowrap}
 .nav a:hover{color:var(--ink)}
 .nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--lime)}
-.topbar .spacer{flex:1}
-.topbar .btn{height:46px;padding:0 10px 0 20px;font-size:14.5px;white-space:nowrap}
+/* Column 3 explicitly: below 760px the nav is display:none, and without this
+   the button is auto-placed into the empty 1fr column and stretches. */
+.topbar .btn{grid-column:3;justify-self:end;height:46px;padding:0 22px;font-size:14.5px;white-space:nowrap}
 
 /* --- hero ------------------------------------------------------ */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft)}
@@ -297,7 +310,6 @@ footer{padding-block:48px 60px;border-bottom:0}
 }
 @media (max-width: 600px){
   .topbar-in{gap:10px}
-  .nav{margin-left:4px}
 }
 @media (max-width: 420px){
   .btn{max-width:100%;padding-inline:18px;font-size:14.5px;white-space:normal;
@@ -306,7 +318,7 @@ footer{padding-block:48px 60px;border-bottom:0}
   .cta-row,.cta-row .btn{width:100%}
 }
 @media (max-width: 330px){
-  .nav{margin-left:2px;gap:12px}
+  .nav{gap:12px}
   .nav a{font-size:12px}
   .topbar .btn{padding-inline:12px;font-size:13px}
   .specs{grid-template-columns:1fr}
@@ -315,10 +327,10 @@ footer{padding-block:48px 60px;border-bottom:0}
    cannot hold the mark, both links and the button on one line. It wraps to
    two rather than pushing the page sideways. */
 @media (max-width: 288px){
-  .topbar-in{flex-wrap:wrap;height:auto;padding-block:9px;row-gap:7px}
-  .topbar .spacer{display:none}
+  .topbar-in{grid-template-columns:auto auto;height:auto;padding-block:9px;row-gap:7px}
+  .topbar.stuck .topbar-in{height:auto}
   .topbar .btn{margin-left:auto}
-  .nav{order:3;width:100%;margin-left:0;gap:16px}
+  .nav{grid-column:1 / -1;order:3;gap:16px;justify-content:flex-start}
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -405,193 +417,206 @@ footer{padding-block:48px 60px;border-bottom:0}
 }
 
 
+
 /* =======================================================================
-   The 14 Dec revamp. Architecture borrowed from justmad.co and adapted
-   to a dark-only site: a floating bar, mono eyebrows over every section,
-   one CTA that is never more than a screen away, and surface steps where
-   that site wipes between cream and orange. What was not borrowed is the
-   middle of it: client logos and testimonials. Twelve riders have ever
-   ridden with anyone through this app, so that part would be invented.
+   The 15 Dec pass. Sharath's fold-by-fold review: no section labels, no
+   repeated CTA (the bar carries the only one), every fold the height of
+   the screen, every handset cut by the fold edge rather than floating in
+   it, and the three commodity lines promoted to cards you can hover.
    ======================================================================= */
 
-/* --- the CTA's arrow disc ---------------------------------------------
-   Their CTA carries an arrow in a circle. Ours is a span rather than an
-   icon file, so it inherits colour and needs no second request. */
-.btn .arr{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:26px;height:26px;border-radius:50%;flex:none;
-  background:rgba(26,34,0,.16);font-size:13px;line-height:1;
-  transition:transform .18s ease;
+/* --- the CTA ------------------------------------------------------------
+   One button, so it animates rather than decorates: a lime wash that
+   crosses it on hover, under the label. */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn > span.lbl{position:relative;z-index:1}
+.btn-lime::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(100deg, transparent 10%, rgba(255,255,255,.55) 45%, transparent 80%);
+  transform:translateX(-120%);transition:transform .55s ease;
 }
-.btn-lime:hover .arr{transform:translateX(2px)}
-.btn-ghost .arr{background:rgba(245,245,243,.08)}
+.btn-lime:hover::before{transform:translateX(120%)}
+.btn-lime:hover{box-shadow:0 0 0 4px rgba(198,240,0,.16)}
 
-/* --- eyebrows ----------------------------------------------------------
-   The one device that makes their page read as composed rather than
-   stacked: a small mono line naming the section before the claim lands. */
-.eyebrow{
-  font-family:var(--mono);font-weight:600;
-  font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--ink-3);margin:0 0 18px;
-  display:flex;align-items:center;gap:11px;
-}
-.eyebrow::before{
-  content:"";width:22px;height:1px;background:var(--lime);flex:none;opacity:.7;
-}
-.eyebrow.lime{color:var(--lime)}
-.row-brow{margin-top:clamp(56px,7vw,92px);margin-bottom:18px}
-.row-sec .row3{margin-block:0 clamp(56px,7vw,92px)}
+/* --- every fold is one screen ------------------------------------------
+   The review's one structural note: fold two was shorter than fold one and
+   it read as a mistake. They are all the viewport now, content centred. */
+.hero, .statement, .band, .qs{min-height:100svh}
+.hero, .statement, .qs{display:flex;align-items:center}
+.hero-in, .statement > .wrap, .qs > .wrap{width:100%}
+.band .band-in{min-height:100svh;align-items:center}
 
-/* --- the first fold ----------------------------------------------------
-   One screen, whatever the screen is. The headline holds its three lines
-   and the handset is sized by height, not width, because a phone sized by
-   width is the thing that pushed the fold past the viewport before. */
-.hero{min-height:100svh;display:flex;align-items:center}
-.hero-in{width:100%;padding-block:var(--bar-space) 0}
-/* The three lines are the design, so they never re-wrap; on a short screen
-   the type gives way before the fold does. */
-.hero h1{white-space:nowrap;font-size:min(clamp(42px,7.2vw,86px), 9.4vh)}
-.hero-copy{padding-bottom:clamp(34px,4.4vh,72px)}
-.hero .lede{margin-top:18px}
-.hero .cta-row{margin-top:24px}
-.hero .fineprint{margin-top:14px}
-.hero-art .shot{
-  max-width:none;width:auto;
-  height:min(640px, calc(100svh - var(--bar-space) - 150px));
-}
-.hero-art .shot img{height:100%;width:auto}
+/* --- the first fold ----------------------------------------------------- */
+.hero{background:#000}
+.hero-in{padding-block:var(--bar-space) 0}
+.hero h1{white-space:nowrap;font-size:min(clamp(40px,6.6vw,82px), 10.5vh)}
+.hero-copy{padding-bottom:clamp(30px,4vh,64px)}
+.hero .lede{margin-top:20px;max-width:46ch}
 .scroll-cue{
   position:absolute;left:var(--gutter);bottom:26px;z-index:3;
   font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
   color:var(--ink-3);display:flex;align-items:center;gap:9px;
 }
-.scroll-cue i{
-  font-style:normal;display:inline-block;animation:nudge 2.4s ease-in-out infinite;
-}
+.scroll-cue i{font-style:normal;display:inline-block;animation:nudge 2.4s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
-/* --- surface steps -----------------------------------------------------
-   Their sections wipe between cream and orange. On a dark-only site the
-   honest equivalent is a step in surface with a soft seam, not a flashing
-   inversion: the eye still registers a new section without the page
-   pretending to be two different products. */
-.band, .row-sec, .feedback, .qs, #get{position:relative}
-.band::before, .row-sec::before, .feedback::before, .qs::before, #get::before{
-  content:"";position:absolute;left:0;right:0;top:0;height:120px;
-  background:linear-gradient(to bottom, rgba(198,240,0,.035), transparent);
-  pointer-events:none;
+/* The glow follows the cursor across the fold and lights whatever is under
+   it. Position comes from script; with no pointer it never shows. */
+#glow{
+  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+  transition:opacity .5s ease;
+  background:radial-gradient(420px 420px at var(--gx,50%) var(--gy,50%),
+             rgba(198,240,0,.13), rgba(198,240,0,.04) 42%, transparent 70%);
+}
+.hero:hover #glow{opacity:1}
+
+/* --- the handsets, all cut by the fold edge -----------------------------
+   A whole phone floating in a band looked like a product shot. Cropped, it
+   reads as the screen continuing past the bottom of the screen. */
+.shot.crop{overflow:hidden;aspect-ratio:620 / 1010;max-height:calc(100svh - 150px)}
+.shot.crop img{
+  width:100%;height:100%;object-fit:cover;object-position:top center;
+  border-radius:23px 23px 0 0;
 }
 
-/* --- scroll reveal -----------------------------------------------------
-   Eight pixels and some opacity, once, on the way in. Anything larger
-   fights the reading. Nothing moves under prefers-reduced-motion, and
-   nothing is hidden before the script runs, so the page is whole with
-   JavaScript off. */
+/* --- the statement ------------------------------------------------------ */
+.statement{background:var(--panel)}
+.statement-in{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:clamp(28px,5vw,72px);align-items:end;
+}
+.statement h2{font-size:clamp(42px,7vw,96px);max-width:none}
+.statement .lede.big{font-size:clamp(18px,1.9vw,22px);line-height:1.55;color:var(--ink-2);max-width:44ch}
+.statement-tag{
+  margin-top:26px;padding-top:20px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--lime);max-width:44ch;
+}
+
+/* --- the three cards ---------------------------------------------------- */
+.row-sec{display:flex;align-items:center;min-height:100svh}
+.row-sec > .wrap{width:100%;padding-block:clamp(56px,8vw,104px)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(34px,4vw,54px)}
+.card{
+  position:relative;overflow:hidden;
+  background:var(--lime);color:var(--on-lime);
+  border-radius:22px;padding:clamp(24px,2.6vw,34px);
+  min-height:clamp(230px,26vw,290px);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  transition:transform .26s ease, box-shadow .26s ease;
+}
+.card::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(260px 200px at 80% 0%, rgba(255,255,255,.5), transparent 70%);
+  opacity:0;transition:opacity .26s ease;
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 26px 54px -24px rgba(198,240,0,.55)}
+.card:hover::before{opacity:1}
+.card h3,.card p{position:relative}
+.card h3{color:var(--on-lime);font-size:clamp(23px,2.5vw,30px);line-height:1.05}
+.card p{margin-top:12px;font-size:15.5px;line-height:1.6;color:rgba(26,34,0,.76)}
+@media (max-width: 820px){ .cards3{grid-template-columns:1fr} }
+
+/* --- scroll reveal ------------------------------------------------------ */
 .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .62s ease, transform .62s ease}
 .js .reveal.seen{opacity:1;transform:none}
 
-/* --- the repeated ask --------------------------------------------------
-   Just Mad puts the same CTA six times down the page. Ours appears in the
-   bar, in the hero, twice mid-page and in the close, so the ask is never
-   more than a screen away from wherever a visitor stops. */
-.ask{
-  border-bottom:1px solid var(--line-soft);
-  background:
-    radial-gradient(1200px 300px at 50% 0%, rgba(198,240,0,.07), transparent 70%),
-    var(--ground);
-}
-.ask-in{
-  padding-block:clamp(54px,7vw,86px);
-  display:flex;flex-wrap:wrap;align-items:center;gap:22px 40px;
-}
-.ask h2{font-size:clamp(28px,4vw,46px);max-width:18ch}
-.ask .spacer{flex:1}
-.ask p{margin-top:12px;color:var(--ink-2);font-size:16px;max-width:42ch}
-
-/* --- the questions -----------------------------------------------------
-   Their FAQ is an accordion. <details> is one, already, in every browser
-   and with the keyboard and screen-reader behaviour written for us. */
-.faq{margin-top:44px;border-top:1px solid var(--line);max-width:860px}
+/* --- the questions ------------------------------------------------------
+   The answers are the page's SEO surface, so they get the width the page
+   actually has rather than a reading measure. */
+.faq{margin-top:40px;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{
   list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative;
   font-family:var(--display);font-weight:700;letter-spacing:-.008em;
-  font-size:clamp(19px,2.3vw,25px);line-height:1.15;color:var(--ink);
+  font-size:clamp(19px,2.2vw,26px);line-height:1.15;color:var(--ink);
 }
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{
   content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);
   font-family:var(--body);font-weight:400;font-size:24px;line-height:1;color:var(--lime);
-  transition:transform .18s ease;
 }
 .faq details[open] summary::after{content:"\2013"}
 .faq summary:hover{color:var(--lime)}
-.faq .ans{padding:0 44px 24px 0;color:var(--ink-2);font-size:16.5px;line-height:1.7;max-width:62ch}
+.faq .ans{padding:0 44px 26px 0;color:var(--ink-2);font-size:17px;line-height:1.75;max-width:92ch}
+.faq .ans p + p{margin-top:16px}
 .faq .ans a{color:var(--lime);border-bottom:1px solid rgba(198,240,0,.35)}
 
-/* --- the revamp, small screens ----------------------------------------- */
+/* --- the about page ----------------------------------------------------- */
+.page-head{padding-block:calc(var(--bar-space) + clamp(30px,5vw,70px)) clamp(40px,5vw,70px)}
+.page-head h1{max-width:22ch}
+.page-head .deck{margin-top:26px;max-width:52ch}
+.blocks > section{border-bottom:1px solid var(--line-soft)}
+.block{padding-block:clamp(54px,7vw,96px)}
+.block-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.block-in h2{font-size:clamp(32px,4.6vw,56px)}
+.block-in p{margin-top:0;font-size:17.5px;line-height:1.75;color:var(--ink-2);max-width:60ch}
+.block-in p + p{margin-top:20px}
+.block-in strong{color:var(--ink);font-weight:600}
+.block-in a.lnk{color:var(--lime);border-bottom:1px solid rgba(198,240,0,.35)}
+@media (max-width: 860px){
+  .statement-in,.block-in{grid-template-columns:1fr;gap:24px;align-items:start}
+}
+
+/* --- the footer --------------------------------------------------------- */
+footer{background:var(--panel);border-top:1px solid var(--line-soft)}
+.foot{
+  display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));
+  gap:clamp(28px,4vw,60px);padding-block:clamp(48px,6vw,78px) 34px;align-items:start;
+}
+.foot-brand .footmark{height:54px;width:auto}
+.foot-by{margin-top:16px;font-size:14.5px;color:var(--ink-2);line-height:1.6;max-width:34ch}
+.foot-by a{color:var(--lime);border-bottom:1px solid rgba(198,240,0,.35)}
+.foot-col h4{
+  font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 16px;
+}
+.foot-col a{display:block;font-size:15px;color:var(--ink-2);padding-block:6px}
+.foot-col a:hover{color:var(--lime)}
+.foot-base{
+  display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;
+  padding-block:22px 44px;border-top:1px solid var(--line-soft);
+  font-size:13px;color:var(--ink-3);
+}
+.foot-base p{max-width:72ch;line-height:1.7}
+@media (max-width: 760px){ .foot{grid-template-columns:1fr 1fr} .foot-brand{grid-column:1 / -1} }
+
+/* --- the contact form --------------------------------------------------- */
+select{
+  width:100%;background:var(--ground);color:var(--ink);
+  border:1px solid var(--line);border-radius:12px;
+  padding:13px 42px 13px 15px;font-family:var(--body);font-size:15.5px;line-height:1.5;
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--lime) 50%),
+                   linear-gradient(135deg,var(--lime) 50%,transparent 50%);
+  background-position:calc(100% - 20px) calc(50% + 2px), calc(100% - 14px) calc(50% + 2px);
+  background-size:6px 6px, 6px 6px;background-repeat:no-repeat;
+}
+select:focus{border-color:#4A4F55;outline:none}
+select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.hint{font-size:13.5px;color:var(--ink-3);line-height:1.6}
+
+/* --- small screens ------------------------------------------------------ */
 @media (max-width: 960px){
-  .hero{min-height:0;display:block}
+  .hero,.statement,.band,.qs,.row-sec{min-height:0;display:block}
+  .band .band-in{min-height:0}
   .hero h1{white-space:normal}
-  .hero-art .shot{height:auto;width:100%;max-width:min(300px,78%)}
-  .hero-art .shot img{height:auto;width:100%}
+  .shot.crop{max-height:none}
+  .hero-art .shot.crop,.band-art .shot.crop{aspect-ratio:620 / 880}
   .scroll-cue{display:none}
-  .ask-in{display:block}
-  .ask .cta-row{margin-top:24px}
 }
-/* Below this the bar cannot hold the mark, both links and the button, and
-   it is the links that go: both are reachable from the page and the foot. */
-@media (max-width: 760px){
-  .topbar .nav{display:none}
-}
+@media (max-width: 760px){ .topbar .nav{display:none} }
 @media (max-width: 600px){
   :root{--bar-h:64px;--bar-inset:10px}
-  .topbar .btn{padding:0 8px 0 15px;font-size:13.5px;height:42px}
-  .btn .arr{width:22px;height:22px;font-size:12px}
+  .topbar .btn{padding:0 16px;font-size:13.5px;height:42px}
 }
 @media (prefers-reduced-motion: reduce){
   .scroll-cue i{animation:none}
   .js .reveal{opacity:1;transform:none;transition:none}
+  #glow{display:none}
 }
-
-/* --- the statement -----------------------------------------------------
-   One band with no screenshot in it. The page used to answer "what does it
-   do" six times over, and every answer was a reason not to download,
-   because downloading is how you would otherwise find out. This is the
-   band that asks instead of answers, so it gets the display face at full
-   size and nothing else to look at. */
-.statement{background:var(--panel)}
-.statement-in{
-  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
-  gap:clamp(28px,5vw,72px);align-items:end;margin-top:8px;
-}
-.statement h2{font-size:clamp(44px,7.6vw,104px);max-width:none}
-.statement .lede.big{
-  font-size:clamp(18px,1.9vw,22px);line-height:1.55;
-  color:var(--ink-2);max-width:42ch;
-}
-@media (max-width: 860px){
-  .statement-in{grid-template-columns:1fr;gap:26px;align-items:start}
-}
-.statement-tag{
-  margin-top:28px;padding-top:22px;border-top:1px solid var(--line);
-  font-family:var(--mono);font-size:13px;letter-spacing:.015em;line-height:1.7;
-  color:var(--lime);max-width:44ch;
-}
-
-/* --- the hero handset, cropped ----------------------------------------
-   It used to hand over the whole interface at a glance. Cropped, it shows
-   the pack strung out along the line and stops short of explaining itself.
-   The crop is a window, not a scaled image: the screenshot keeps its own
-   size inside it so nothing is squashed. */
-.hero-art .shot.crop{
-  overflow:hidden;
-  aspect-ratio:620 / 1010;   /* the source is 620x1343: the lower quarter is cut */
-}
-.hero-art .shot.crop img{
-  width:100%;height:100%;object-fit:cover;object-position:top center;
-  border-radius:23px 23px 0 0;
-}
-@media (max-width: 960px){
-  .hero-art .shot.crop{aspect-ratio:620 / 860}
+/* A pulled line inside an about block beats the block's own paragraph rhythm. */
+.block-in .pull{
+  margin:44px 0 24px;font-family:var(--display);font-weight:700;
+  font-size:clamp(24px,3.2vw,36px);line-height:1.1;letter-spacing:-.012em;
+  color:var(--ink);max-width:22ch;
 }
