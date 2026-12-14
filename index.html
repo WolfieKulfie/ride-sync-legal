@@ -68,14 +68,14 @@
 <section class="statement">
   <div class="wrap sec">
     <div class="statement-in reveal">
-      <h2>A group ride is<br>four rides at once.</h2>
+      <h2>A group ride is<br>many experiences<br>in one ride.</h2>
       <div>
         <p class="lede big">
-          Someone is chasing the destination. Someone would happily take all day.
-          Someone has pulled over to film the corner everybody else just took. The
-          usual fix is to ask all of them to ride at a speed none of them chose.
+          Some chase the destination. Some take their own time. Some pulled over to film
+          the corner. Some will stop for chai at every scenic spot. The usual fix is to
+          ask everybody to ride at one speed, which not all of them are comfortable at.
         </p>
-        <p class="statement-tag">So we built a map that holds a group together at four speeds at once.</p>
+        <p class="statement-tag"><span class="hl hl-lime" id="hl2">So we built a map that lets every rider have their own ride and still be in the group.</span></p>
       </div>
     </div>
   </div>
@@ -359,7 +359,7 @@
 
     function draw() {
       paint(ctx, 'rgba(198,240,0,0.07)', 'rgba(198,240,0,0.125)', 0);
-      if (hot) paint(hot, 'rgba(198,240,0,0.34)', 'rgba(198,240,0,0.58)', 0.2);
+      if (hot) paint(hot, 'rgba(198,240,0,0.17)', 'rgba(198,240,0,0.29)', 0.15);
     }
 
     function resize() {
@@ -405,9 +405,9 @@
     var stuck = false;
     var onScroll = function () {
       var y = window.pageYOffset || document.documentElement.scrollTop;
-      /* the name lights itself the first time the page moves, so nobody has
-         to find it with a cursor to see it */
-      if (hl && y > 8) { hl.className = 'hl on'; hl = null; }
+      /* the name lights itself once the page moves, and unlights on the
+         way back up, so nobody has to find it with a cursor to see it */
+      if (hl) hl.className = y > 8 ? 'hl on' : 'hl';
       var want = y > 24;
       if (want !== stuck) { stuck = want; bar.className = want ? 'topbar stuck' : 'topbar'; }
     };
@@ -430,6 +430,16 @@
       }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
       for (var n = 0; n < marks.length; n++) io_.observe(marks[n]);
     }
+  }
+
+  /* The solution line lights itself once its fold is properly on screen,
+     and unlights when it leaves, the same way the name in the hero does. */
+  var hl2 = document.getElementById('hl2');
+  var band = document.querySelector('.statement');
+  if (hl2 && band && window.IntersectionObserver) {
+    new IntersectionObserver(function (es) {
+      hl2.className = es[0].isIntersecting ? 'hl hl-lime on' : 'hl hl-lime';
+    }, { threshold: 0.45 }).observe(band);
   }
 
   /* The iPhone list keeps nothing here: it hands the message to the
