@@ -57,6 +57,10 @@
           something it does that annoys you on every ride. It lands in one inbox and it is
           read by the people who can change it.
         </p>
+        <p class="lede small">
+          No account, no ticket number, no bot writing back. Two of the four boxes are
+          optional, so the short version is fine.
+        </p>
       </div>
 
       <form id="fb" novalidate>
@@ -71,20 +75,21 @@
           </select>
         </div>
 
-        <div class="field">
-          <label for="fb-name">Your name</label>
-          <input type="text" id="fb-name" name="name" autocomplete="name" placeholder="Type your full name">
+        <div class="field" id="f-name">
+          <label for="fb-name">Your name <span class="opt">optional</span></label>
+          <input type="text" id="fb-name" name="name" autocomplete="name" placeholder="What riders call you">
         </div>
 
-        <div class="field">
-          <label for="fb-email">Your email address</label>
-          <input type="email" id="fb-email" name="email" autocomplete="email" placeholder="you@example.com">
-          <p class="hint">So we can answer you.</p>
+        <div class="field" id="f-email">
+          <label for="fb-email">Your email address <span class="opt">optional</span></label>
+          <input type="email" id="fb-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+          <p class="hint">Only so we can write back. Leave it out and we cannot.</p>
         </div>
 
-        <div class="field">
+        <div class="field" id="f-msg">
           <label for="fb-msg">Your message</label>
-          <textarea id="fb-msg" name="message"></textarea>
+          <p class="hint" id="fb-tip">What you did, what happened, and what you expected instead. Your phone model helps.</p>
+          <textarea id="fb-msg" name="message" placeholder=""></textarea>
         </div>
 
         <div class="fb-actions">
@@ -142,20 +147,58 @@
   var INBOX = 'revrepublic24@gmail.com';
   var form = document.getElementById('fb');
   var statusEl = document.getElementById('fb-status');
+  var kindEl = document.getElementById('fb-kind');
+  var tip = document.getElementById('fb-tip');
 
+  /* What is worth writing depends on what they picked, so the hint under the
+     message changes with it rather than asking for everything every time. */
+  var TIPS = {
+    "Something's broken": 'What you did, what happened, and what you expected instead. Your phone model helps.',
+    'An idea': 'What you wish it did, and the moment on a ride you would reach for it.',
+    'A road the routing gets wrong': 'Where it sent you and where it should have. A landmark beats a pin.',
+    'Press or partnership': 'Who you are and what you have in mind.',
+    'Something else': 'Whatever it is. We read all of it.'
+  };
+  kindEl.addEventListener('change', function () {
+    tip.textContent = TIPS[kindEl.value] || TIPS['Something else'];
+  });
+
+  function mark(id, bad) {
+    document.getElementById(id).className = bad ? 'field bad' : 'field';
+  }
   function say(text, isError) {
     statusEl.textContent = text;
     statusEl.className = 'fb-status' + (isError ? ' err' : '');
     statusEl.hidden = false;
   }
 
+  /* The box keeps no server: it composes the message and hands it to the
+     visitor's own mail app. */
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var kind = document.getElementById('fb-kind').value;
+    var kind = kindEl.value;
     var name = document.getElementById('fb-name').value.trim();
-    var email = document.getElementById('fb-email').value.trim();
-    var msg = document.getElementById('fb-msg').value.trim();
-    if (!msg) { say('Write something first. Even one line.', true); return; }
+    var emailEl = document.getElementById('fb-email');
+    var email = emailEl.value.trim();
+    var msgEl = document.getElementById('fb-msg');
+    var msg = msgEl.value.trim();
+
+    mark('f-msg', false);
+    mark('f-email', false);
+
+    if (!msg) {
+      mark('f-msg', true);
+      msgEl.focus();
+      say('Write something first. Even one line.', true);
+      return;
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      mark('f-email', true);
+      emailEl.focus();
+      say('That email address has a typo in it. Fix it, or clear it and send anyway.', true);
+      return;
+    }
+
     var body = msg + '\n\n--\n'
       + 'From: ' + (name || 'someone who did not say')
       + '\nReply to: ' + (email || 'no email given')
@@ -163,7 +206,7 @@
     window.location.href = 'mailto:' + INBOX
       + '?subject=' + encodeURIComponent('Ride Sync: ' + kind)
       + '&body=' + encodeURIComponent(body);
-    say('Your email app is opening. Nothing sends until you press send there.');
+    say('Your email app is opening. Nothing sends until you press send there. If it does not open, write to ' + INBOX + '.');
   });
 })();
 </script>

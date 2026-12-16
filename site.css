@@ -305,6 +305,13 @@ textarea{resize:vertical;min-height:132px}
 .fb-note{font-family:var(--mono);font-size:12.5px;letter-spacing:.015em;color:var(--ink-3);margin-top:18px;line-height:1.7}
 .fb-status{font-size:14px;color:var(--lime);font-weight:500;margin-top:14px}
 .fb-status.err{color:var(--red)}
+.lede.small{font-size:15.5px;margin-top:16px;color:var(--ink-3)}
+.opt{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);margin-left:7px;vertical-align:1px;
+}
+/* a field that failed says so where the problem is, not only at the bottom */
+.field.bad input, .field.bad textarea{border-color:var(--red)}
 
 /* --- footer ----------------------------------------------------- */
 footer{padding-block:48px 60px;border-bottom:0}
@@ -651,6 +658,8 @@ select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
   .topbar .nav{display:flex;flex-direction:column;gap:0}
   .topbar .nav a{padding:13px 10px;font-size:16px}
   .topbar .nav a::after{left:10px;right:auto;width:22px}
+  /* the mark is the way home, so the panel does not say it twice */
+  .topbar .nav a[href="index.html"]{display:none}
   .topbar .btn{
     grid-column:auto;justify-self:stretch;margin:8px 0 0;
     height:50px;width:100%;justify-content:center;
