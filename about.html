@@ -33,12 +33,17 @@
     <a class="brand" href="index.html" aria-label="Ride Sync, home">
       <img class="mark" src="img/logo-rs.png" alt="">
     </a>
+    <div class="bar-end" id="bar-end">
     <nav class="nav">
       <a href="index.html">Home</a>
       <a href="about.html" aria-current="page">About</a>
       <a href="contact.html">Contact us</a>
     </nav>
     <a class="btn btn-lime" href="https://play.google.com/store/apps/details?id=com.ridesync.rider" target="_blank" rel="noopener"><span class="lbl">Download now</span></a>
+    </div>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="bar-end">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
@@ -216,10 +221,22 @@
     var stuck = false;
     var onScroll = function () {
       var want = (window.pageYOffset || document.documentElement.scrollTop) > 24;
-      if (want !== stuck) { stuck = want; bar.className = want ? 'topbar stuck' : 'topbar'; }
+      if (want !== stuck) { stuck = want; bar.classList.toggle('stuck', want); }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* On a phone the nav and the download button live behind the burger. */
+    var burger = document.querySelector('.burger');
+    if (burger) {
+      var shut = function () { bar.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
+      burger.addEventListener('click', function () {
+        var open = bar.classList.toggle('open');
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.getElementById('bar-end').addEventListener('click', shut);
+      window.addEventListener('resize', function () { if (window.innerWidth > 760) shut(); });
+    }
   }
   var marks = document.querySelectorAll('.reveal');
   if (marks.length) {
